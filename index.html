@@ -107,10 +107,17 @@ section.sec{padding:44px 0 8px}
 .full{width:100%}.giverow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{padding:0 6px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 6px)),1fr));gap:10px}
 .pp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
-.people{align-items:start}.pp{cursor:pointer;transition:border-color .2s,box-shadow .2s}.pp:hover{border-color:var(--teal)}.pp.open{box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.pv{grid-column:1/-1;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:10px;font-size:13px}.pv .lbl{color:var(--mut);font-weight:700;font-size:12px;margin-bottom:6px}
-.pv .vs{display:flex;flex-wrap:wrap;gap:6px}.pv .vs span{background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:700;font-size:12.5px}.pv .mut{color:var(--mut)}
-.pv.anim{animation:pvin .25s ease-out}@keyframes pvin{from{opacity:0;transform:translateY(-4px)}}
+.pp{cursor:pointer;transition:border-color .2s,transform .2s}.pp:hover{border-color:var(--teal);transform:translateY(-1px)}.pp:focus{outline:none}.pp:focus-visible{outline:3px solid var(--apr);outline-offset:2px}
+#pvDlg{border:0;padding:0;border-radius:22px;width:min(440px,calc(100% - 32px));background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#pvDlg::backdrop{background:rgba(8,20,20,.55);backdrop-filter:blur(2px)}
+#pvDlg[open]{animation:dlg .22s ease-out}#pvDlg[open]::backdrop{animation:dlgb .22s ease-out}@keyframes dlg{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes dlgb{from{opacity:0}}
+.dlg-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:20px 20px 16px;border-bottom:1.5px solid var(--line)}
+.dlg-h .av{width:48px;height:48px;font-size:17px}.dlg-h h3{font-size:19px;margin:0}.dlg-h .a{font-size:12px;color:var(--mut)}
+.dlg-x{width:40px;min-height:40px;padding:0;border-radius:12px;font-size:20px;line-height:1}
+.dlg-b{padding:16px 20px 20px}.dlg-n{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}.dlg-n b{font:800 34px Manrope,sans-serif;line-height:1}.dlg-n span{color:var(--mut);font-weight:700;font-size:13px}
+.vl{display:grid;gap:8px}.vl a,.vl div.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;background:var(--bg)}
+.vl a:hover{border-color:var(--teal)}.vl .av{width:34px;height:34px;font-size:12px}.vl .nm{font-weight:700;font-size:14px}.vl small{display:block;color:var(--mut);font-size:11.5px}.vl .go{font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap}
+.dlg-e{text-align:center;padding:18px 6px 6px;color:var(--mut)}.dlg-e b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .pp.me{border-color:var(--apr)}.pp.lead{background:var(--tl);border-color:var(--teal)}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Manrope,sans-serif;color:#fff;flex:none}
 .pp .n{font-weight:700;line-height:1.25}.pp .a{font-size:12px;color:var(--mut);margin-top:2px}.pp .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pp .tags:empty{display:none}
@@ -231,6 +238,7 @@ a.btn.tl{background:var(--teal);border-color:var(--teal);color:#fff}a.btn:hover{
         <p class="hint">History is read from the public Blockscout explorer; balances and votes come straight from the contract.</p></div>
     </div>
   </section>
+  <dialog id="pvDlg" aria-labelledby="dlgHead"><div class="dlg-h" id="dlgHead"></div><div class="dlg-b" id="dlgBody"></div></dialog>
   <footer>Everything on this page is read from and written to contract <a href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -404,7 +412,7 @@ async function load() {
   const lastGifts = cols.length ? await Promise.all(res.map((a) => c.given(cols.length - 1, a))) : [];
   const rqs = await Promise.all([...Array(Number(rc)).keys()].map((i) => c.requests(i)));
   S = { org, end: Number(end), res, vts, vtd, tv: Number(tv), closed, leaders: closed ? leaders.map(String) : [], cols, myGiven, lastGifts, rqs, bal, now: Number(blk.timestamp) };
-  render();
+  render(); fillDlg();
 }
 const role = () => { const m = low(me), i = S.res.findIndex((a) => low(a) === m); return { resident: i >= 0, voted: i >= 0 && S.vtd[i], leader: S.leaders.some((a) => low(a) === m), org: low(S.org) === m }; };
 const pctOf = (k) => k.goal > 0n ? Math.min(100, Number(k.raised * 10000n / k.goal) / 100) : 0;
@@ -434,8 +442,7 @@ function render() {
   const mx = Math.max(1, ...S.vts.map(Number));
   $("people").innerHTML = S.res.map((a, i) => { const nm = name(a), ini = nm.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
     const tags = (isL(a) ? '<span class="tg l">leader</span>' : "") + (S.vtd[i] ? '<span class="tg vt">voted</span>' : "") + (low(a) === m ? '<span class="tg">you</span>' : "");
-    const op = openPP.has(low(a));
-    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}${op ? " open" : ""}" data-pp="${esc(a)}" role="button" tabindex="0" aria-expanded="${op}"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>vote${Number(S.vts[i]) === 1 ? "" : "s"}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div>${op ? voterHTML(a) : ""}</div>`; }).join("");
+    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}" data-pp="${esc(a)}" role="button" tabindex="0" aria-haspopup="dialog"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>vote${Number(S.vts[i]) === 1 ? "" : "s"}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div></div>`; }).join("");
   $("cand").innerHTML = S.res.filter((a) => low(a) !== m).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("");
   $("voteBtn").disabled = !(R.resident && !R.voted && !S.closed && S.now <= S.end);
   $("voteHint").textContent = S.closed ? "The election is closed." : !R.resident ? "This address is not a resident — only residents vote." : R.voted ? "You have voted. Thank you!" : S.now > S.end ? "Voting ended on 13 Dec." : "Pick a candidate, then confirm in MetaMask with “Added protection” off.";
@@ -523,29 +530,31 @@ async function readOnly() {
 }
 const BS = "https://eth-sepolia.blockscout.com/api/v2", DEPLOY_TX = "0xdfc72e8afbaf004d74b35c266347a6d06aacabfc5140ab6a8894717264da7581";
 let ACT = [], actAll = false, actOK = false;
-const openPP = new Set();
-function votersOf(a) { return ACT.filter((t) => t.method === "vote" && (t.status ? t.status === "ok" : t.result === "success") && low(t.decoded_input?.parameters?.[0]?.value) === low(a)).map((t) => t.from?.hash).reverse(); }
-function voterHTML(a, anim) {
-  const i = S ? S.res.findIndex((x) => low(x) === low(a)) : -1, n = i >= 0 ? Number(S.vts[i]) : 0, nm = first(a);
-  if (!n) return `<div class="pv${anim ? " anim" : ""}"><span class="mut">Nobody has voted for ${esc(nm)} yet.</span></div>`;
+let dlgFor = null;
+const okTx = (t) => t.status ? t.status === "ok" : t.result === "success";
+function votersOf(a) { return ACT.filter((t) => t.method === "vote" && okTx(t) && low(t.decoded_input?.parameters?.[0]?.value) === low(a)).reverse(); }
+const avOf = (a) => { const nm = name(a), i = S ? S.res.findIndex((x) => low(x) === low(a)) : -1; return `<div class="av" style="background:${AVC[(i < 0 ? 0 : i) % 8]}">${esc(nm.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</div>`; };
+function fillDlg() {
+  if (!dlgFor || !S) return; const a = dlgFor, i = S.res.findIndex((x) => low(x) === low(a)), n = i >= 0 ? Number(S.vts[i]) : 0, nm = first(a);
+  $("dlgHead").innerHTML = `${avOf(a)}<div><h3>${esc(name(a))}</h3><a class="a mono" style="color:var(--mut);text-decoration:none" href="${SCAN}/address/${esc(a)}" target="_blank" rel="noopener">${esc(short(a))} ↗</a></div><button class="dlg-x" id="dlgX" aria-label="Close">×</button>`;
   const vs = votersOf(a), more = n - vs.length;
-  const list = vs.map((v) => `<span>${esc(name(v))}</span>`).join("");
-  const tail = more > 0 ? `<span class="mut" style="border-style:dashed">${actOK ? `+${more} — still being indexed` : `${more} vote${more === 1 ? "" : "s"} · names on Etherscan`}</span>` : "";
-  return `<div class="pv${anim ? " anim" : ""}"><div class="lbl">Voted for ${esc(nm)} (${n})</div><div class="vs">${list}${tail}</div></div>`;
+  let body = `<div class="dlg-n"><b>${n}</b><span>vote${n === 1 ? "" : "s"} for ${esc(nm)}</span></div>`;
+  if (!n) body += `<div class="dlg-e"><b>No votes yet</b>Nobody has voted for ${esc(nm)} so far.</div>`;
+  else body += `<div class="vl">${vs.map((t) => `<a href="${SCAN}/tx/${esc(t.hash)}" target="_blank" rel="noopener">${avOf(t.from?.hash)}<div><div class="nm">${esc(name(t.from?.hash))}</div><small>${esc(when(Date.parse(t.timestamp) / 1000))}</small></div><span class="go">tx ↗</span></a>`).join("")}${more > 0 ? `<div class="row"><div></div><div class="nm" style="font-weight:600;color:var(--mut)">${actOK ? `+${more} more — still being indexed` : `${more} vote${more === 1 ? "" : "s"} — names could not be loaded`}</div><a class="go" style="border:0;padding:0;background:none" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Etherscan ↗</a></div>` : ""}</div>`;
+  $("dlgBody").innerHTML = body; $("dlgX").onclick = () => $("pvDlg").close();
 }
-function fillPV() { document.querySelectorAll("#people .pp.open").forEach((el) => { const old = el.querySelector(".pv"); const t = document.createElement("div"); t.innerHTML = voterHTML(el.dataset.pp); old ? old.replaceWith(t.firstChild) : el.appendChild(t.firstChild); }); }
-function togglePP(el) { const a = el.dataset.pp, k = low(a), on = !openPP.has(k);
-  if (on) { openPP.add(k); const t = document.createElement("div"); t.innerHTML = voterHTML(a, true); el.appendChild(t.firstChild); } else { openPP.delete(k); el.querySelector(".pv")?.remove(); }
-  el.classList.toggle("open", on); el.setAttribute("aria-expanded", on); }
-$("people").addEventListener("click", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el) togglePP(el); });
-$("people").addEventListener("keydown", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); togglePP(el); } });
+function openDlg(a) { dlgFor = a; fillDlg(); const d = $("pvDlg"); if (!d.open) d.showModal(); }
+$("pvDlg").addEventListener("click", (e) => { if (e.target === $("pvDlg")) $("pvDlg").close(); });
+$("pvDlg").addEventListener("close", () => { dlgFor = null; });
+$("people").addEventListener("click", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el) openDlg(el.dataset.pp); });
+$("people").addEventListener("keydown", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDlg(el.dataset.pp); } });
 const getJ = (u) => fetch(u, { headers: { accept: "application/json" } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 async function activity() {
   try {
     const [list, dep] = await Promise.all([getJ(`${BS}/addresses/${CONTRACT}/transactions`), getJ(`${BS}/transactions/${DEPLOY_TX}`).catch(() => null)]);
     const rows = (list.items || []).filter((t) => low(t.to?.hash) === low(CONTRACT));
     if (dep && !rows.some((t) => low(t.hash) === low(DEPLOY_TX))) rows.push({ ...dep, method: "__deploy" });
-    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); actOK = true; renderAct(list.next_page_params); fillPV();
+    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); actOK = true; renderAct(list.next_page_params); fillDlg();
   } catch {
     if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>History could not be loaded here</h3><p>The full list of transactions is always on Etherscan.</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Open on Etherscan ↗</a></div>`;
   }
