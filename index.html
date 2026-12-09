@@ -24,6 +24,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Syne,Manrope,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+[hidden]{display:none!important}
 button{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.2;font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button.go{background:var(--pom);border-color:var(--pom);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
 button:disabled{opacity:.42;cursor:not-allowed}:is(button,input,select,label.vis):focus-visible{outline:3px solid var(--apr);outline-offset:2px}
@@ -198,6 +199,34 @@ footer{padding:48px 0 90px;color:var(--mut);font-size:13px;border-top:1.5px soli
         <p class="hint" id="propHint">Leaders only, from a full collection with money left.</p></div>
     </div>
   </section>
+
+<style>
+.acts{display:grid;gap:8px}
+.act{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.act:hover{border-color:var(--teal);transform:translateY(-1px)}
+.act .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 17px Manrope,sans-serif;color:#fff}
+.act .t{font-size:14.5px;line-height:1.4}.act .t b{font-weight:700}.act .m{font-size:12px;color:var(--mut);margin-top:3px}
+.act .r{font:800 15px Manrope,sans-serif;white-space:nowrap;text-align:right}.act .r small{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.act.bad{opacity:.62}.act.bad .r{color:var(--pom)}
+.ckv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:13.5px;margin:12px 0 4px}.ckv dt{color:var(--mut)}.ckv dd{margin:0;font-weight:700;text-align:right}
+a.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;font:700 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--bg);margin-top:10px}
+a.btn.tl{background:var(--teal);border-color:var(--teal);color:#fff}a.btn:hover{filter:brightness(1.06)}
+#actMore{margin-top:10px}
+@media(max-width:600px){.act{grid-template-columns:36px minmax(0,1fr);}.act .r{grid-column:2;text-align:left}}
+</style>
+  <section class="sec" id="activity">
+    <div class="sh"><div><h2>Activity</h2><p>Every transaction sent to the contract, newest first. Each row opens on Etherscan, so anyone can check who did what.</p></div><div class="cd" id="actCount"></div></div>
+    <div class="lay">
+      <div><div class="acts" id="acts"><div class="hint">Loading the history…</div></div><button class="full" id="actMore" hidden>Show all</button></div>
+      <div class="panel"><h3>The contract</h3>
+        <div class="mono" style="font-size:13px;word-break:break-all;margin-top:6px">0x5c5C6f792a526A954d7E186F5124cF8A1B922755</div>
+        <dl class="ckv"><dt>Network</dt><dd>Sepolia testnet</dd><dt>Source code</dt><dd>verified ✓</dd><dt>Deployed</dt><dd id="cDep">by Andrey Sedelkov</dd><dt>Transactions</dt><dd id="cTx">—</dd></dl>
+        <a class="btn tl" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755" target="_blank" rel="noopener">All transactions on Etherscan ↗</a>
+        <a class="btn" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755#code" target="_blank" rel="noopener">Source code ↗</a>
+        <a class="btn" href="https://github.com/AndreySedelkov/hashar-fund" target="_blank" rel="noopener">This site on GitHub ↗</a>
+        <p class="hint">History is read from the public Blockscout explorer; balances and votes come straight from the contract.</p></div>
+    </div>
+  </section>
   <footer>Everything on this page is read from and written to contract <a href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -367,7 +396,7 @@ async function load() {
   const res = await Promise.all([...Array(Number(n)).keys()].map((i) => c.residents(i)));
   const [vts, vtd] = await Promise.all([Promise.all(res.map((a) => c.votes(a))), Promise.all(res.map((a) => c.voted(a)))]);
   const cols = await Promise.all([...Array(Number(cc)).keys()].map((i) => c.collections(i)));
-  const myGiven = await Promise.all(cols.map((_, i) => c.given(i, me)));
+  const myGiven = me ? await Promise.all(cols.map((_, i) => c.given(i, me))) : cols.map(() => 0n);
   const lastGifts = cols.length ? await Promise.all(res.map((a) => c.given(cols.length - 1, a))) : [];
   const rqs = await Promise.all([...Array(Number(rc)).keys()].map((i) => c.requests(i)));
   S = { org, end: Number(end), res, vts, vtd, tv: Number(tv), closed, leaders: closed ? leaders.map(String) : [], cols, myGiven, lastGifts, rqs, bal, now: Number(blk.timestamp) };
@@ -378,7 +407,7 @@ const pctOf = (k) => k.goal > 0n ? Math.min(100, Number(k.raised * 10000n / k.go
 
 function render() {
   const R = role(), m = low(me), isL = (a) => S.leaders.some((x) => low(x) === low(a));
-  $("who").innerHTML = `<span class="mono">${esc(name(me))}</span>` + (R.org ? '<span class="pill o">Organiser</span>' : "") + (R.leader ? '<span class="pill l">Leader</span>' : "") + `<span class="pill">${R.resident ? "Resident" : "Visitor"}</span>`;
+  $("who").innerHTML = !me ? "View only · not connected" : `<span class="mono">${esc(name(me))}</span>` + (R.org ? '<span class="pill o">Organiser</span>' : "") + (R.leader ? '<span class="pill l">Leader</span>' : "") + `<span class="pill">${R.resident ? "Resident" : "Visitor"}</span>`;
   const paid = S.rqs.filter((r) => r.paid).length, pend = S.rqs.length - paid;
   $("nums").innerHTML = `<div><b>${esc(eth(S.bal))}</b>in the fund</div><div><b>${S.tv}/${S.res.length}</b>votes</div><div><b>${S.cols.length}</b>collections</div><div><b>${paid}</b>payments made</div>`;
   const last = S.cols[S.cols.length - 1], open = last && last.raised < last.goal && S.now <= Number(last.deadline);
@@ -435,6 +464,9 @@ function render() {
   $("pToOther").hidden = $("pTo").value !== "other";
   $("propBtn").disabled = !(R.leader && fc.length);
   $("propHint").textContent = !R.leader ? "Only the three elected leaders can propose." : fc.length ? "The recipient cannot be a leader. Another leader must approve." : "Needs a full collection with money left.";
+  if (!me) { ["voteBtn", "closeBtn", "giveBtn", "openBtn", "propBtn"].forEach((id) => { $(id).disabled = true; });
+    $("voteHint").textContent = S.closed ? "The election is closed." : "Connect MetaMask with a resident address to vote.";
+    if (open) $("giveHint").textContent += " Connect MetaMask to give."; $("openHint").textContent = "Leaders connect MetaMask to open a collection."; $("propHint").textContent = "Leaders connect MetaMask to propose a payment."; }
 }
 function tick() { if (!S) return; const l = S.end - Math.floor(Date.now() / 1000);
   $("countdown").textContent = S.closed ? "Election closed" : l > 0 ? `Closes in ${Math.floor(l / 86400)}d ${Math.floor(l % 86400 / 3600)}h ${Math.floor(l % 3600 / 60)}m` : "Voting period is over"; }
@@ -443,7 +475,7 @@ const INIT = {}; ["people", "cols", "rqs", "plateBody", "nums", "s1t", "s2t", "s
 function reset(msg) { provider = signer = me = c = S = null; plateKey = null; Object.entries(INIT).forEach(([id, h]) => { $(id).innerHTML = h; });
   ["s1", "s2", "s3"].forEach((id) => { $(id).className = "st"; }); ["voteBtn", "closeBtn", "giveBtn", "openBtn", "propBtn"].forEach((id) => { $(id).disabled = true; });
   ["cand", "pCol", "pTo"].forEach((id) => { $(id).innerHTML = ""; }); $("pToOther").hidden = true; $("pToAddr").value = ""; $("countdown").textContent = ""; $("closeBox").style.display = "";
-  $("who").textContent = "Not connected"; $("connect").textContent = "Connect MetaMask"; $("connect").className = "go"; $("disc").hidden = true; if (msg) toast(msg); }
+  $("who").textContent = "Not connected"; $("connect").textContent = "Connect MetaMask"; $("connect").className = "go"; $("disc").hidden = true; if (msg) toast(msg); readOnly(); }
 async function disconnect() { try { await window.ethereum.request({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] }); }
   catch { reset("Disconnected here. To remove the site fully: MetaMask → Connected sites."); return; } reset("Account disconnected."); }
 
@@ -452,11 +484,11 @@ async function send(label, pre, run) {
   try { toast(`${esc(label)}: checking…`, false, true); await pre();
     toast(`${esc(label)}: confirm in MetaMask — keep “Added protection” off.`, false, true);
     const tx = await run(); toast(`${esc(label)}: sent, waiting for the block… <a href="${SCAN}/tx/${tx.hash}">Etherscan</a>`, false, true);
-    const rc = await tx.wait(); toast(rc.status === 1 ? `${esc(label)}: done ✓ <a href="${SCAN}/tx/${tx.hash}">transaction</a>` : `${esc(label)} failed. <a href="${SCAN}/tx/${tx.hash}">transaction</a>`, rc.status !== 1);
+    const rc = await tx.wait(); setTimeout(activity, 6000); setTimeout(activity, 20000); toast(rc.status === 1 ? `${esc(label)}: done ✓ <a href="${SCAN}/tx/${tx.hash}">transaction</a>` : `${esc(label)} failed. <a href="${SCAN}/tx/${tx.hash}">transaction</a>`, rc.status !== 1);
     await load(); } catch (e) { toast(`${esc(label)}: ${esc(why(e))}`, true); } finally { busy = false; } }
 const wei = (v) => ethers.parseEther(String(v || "0"));
 
-$("connect").addEventListener("click", () => c ? load().catch((e) => toast(why(e), true)) : connect());
+$("connect").addEventListener("click", () => me ? load().catch((e) => toast(why(e), true)) : connect());
 $("disc").addEventListener("click", disconnect);
 $("voteBtn").addEventListener("click", () => { const a = $("cand").value; send("Vote for " + first(a), () => c.vote.staticCall(a), () => c.vote(a)); });
 $("closeBtn").addEventListener("click", () => send("Close election", () => c.closeElection.staticCall(), () => c.closeElection()));
@@ -476,11 +508,61 @@ $("propBtn").addEventListener("click", () => { const col = $("pCol").value, w = 
 document.addEventListener("click", (e) => { const a = e.target.closest("[data-approve]"), r = e.target.closest("[data-refund]");
   if (a) { const id = a.dataset.approve; send("Approve #" + id, () => c.approve.staticCall(id), () => c.approve(id)); }
   if (r) { const id = r.dataset.refund; send("Refund from #" + id, () => c.refund.staticCall(id), () => c.refund(id)); } });
+const RPCS = ["https://ethereum-sepolia-rpc.publicnode.com", "https://sepolia.drpc.org", "https://1rpc.io/sepolia"];
+async function readOnly() {
+  if (me) return;
+  for (const url of RPCS) {
+    try { const p = new ethers.JsonRpcProvider(url, 11155111, { staticNetwork: true }); await p.getBlockNumber(); if (me) return;
+      provider = p; c = new ethers.Contract(CONTRACT, ABI, p); await load(); return; } catch { if (me) return; }
+  }
+}
+const BS = "https://eth-sepolia.blockscout.com/api/v2", DEPLOY_TX = "0xdfc72e8afbaf004d74b35c266347a6d06aacabfc5140ab6a8894717264da7581";
+let ACT = [], actAll = false;
+const getJ = (u) => fetch(u, { headers: { accept: "application/json" } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+async function activity() {
+  try {
+    const [list, dep] = await Promise.all([getJ(`${BS}/addresses/${CONTRACT}/transactions`), getJ(`${BS}/transactions/${DEPLOY_TX}`).catch(() => null)]);
+    const rows = (list.items || []).filter((t) => low(t.to?.hash) === low(CONTRACT));
+    if (dep && !rows.some((t) => low(t.hash) === low(DEPLOY_TX))) rows.push({ ...dep, method: "__deploy" });
+    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); renderAct(list.next_page_params);
+  } catch {
+    if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>History could not be loaded here</h3><p>The full list of transactions is always on Etherscan.</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Open on Etherscan ↗</a></div>`;
+  }
+}
+const IC = { vote: ["✓", "#0d5d61"], closeElection: ["★", "#e9a23b"], openCollection: ["◯", "#e9a23b"], give: ["+", "#cf2f48"], refund: ["↩", "#7a5aa6"], propose: ["①", "#3f6fb5"], approve: ["②", "#cf2f48"], __deploy: ["◆", "#2f8f6a"] };
+function actRow(t) {
+  const P = (t.decoded_input?.parameters || []).map((x) => x.value), from = t.from?.hash || "", ok = t.status ? t.status === "ok" : t.result === "success";
+  const m = t.method === "__deploy" ? "__deploy" : (t.method || (t.decoded_input?.method_call || "").split("(")[0] || "call"), who = `<b>${esc(name(from))}</b>`;
+  const v = (() => { try { return BigInt(t.value || "0"); } catch { return 0n; } })(), amt = (x) => { try { return eth(BigInt(x)); } catch { return ""; } };
+  let text = `${who} called ${esc(m)}`, right = "";
+  if (m === "__deploy") text = `${who} deployed the contract`;
+  else if (m === "vote") text = `${who} voted for <b>${esc(name(P[0]))}</b>`;
+  else if (m === "closeElection") text = `${who} closed the election — the three leaders are elected`;
+  else if (m === "openCollection") { text = `${who} opened a collection: “${esc(tagOf(P[0] || "")[1])}”`; right = `${esc(amt(P[1]))}<small>goal</small>`; }
+  else if (m === "give") { text = `${who} gave to the open collection`; right = `+${esc(eth(v))}`; }
+  else if (m === "refund") text = `${who} took their gift back from collection #${esc(P[0] ?? "?")}`;
+  else if (m === "propose") { text = `${who} proposed to pay <b>${esc(name(P[2]))}</b> from #${esc(P[0] ?? "?")}: “${esc(P[1] || "")}”`; right = `${esc(amt(P[3]))}<small>seal 1</small>`; }
+  else if (m === "approve") { text = `${who} approved payment #${esc(P[0] ?? "?")} — the money was sent`; right = `<small>seal 2</small>paid`; }
+  if (!ok) right = "failed";
+  const [g, col] = IC[m] || ["•", "#6b7f7d"], ts = Date.parse(t.timestamp);
+  return `<a class="act${ok ? "" : " bad"}" href="${SCAN}/tx/${esc(t.hash)}" target="_blank" rel="noopener"><div class="ic" style="background:${col}">${g}</div>
+    <div><div class="t">${text}</div><div class="m">${isNaN(ts) ? "" : esc(when(ts / 1000)) + " · "}<span class="mono">${esc(short(t.hash))}</span> ↗</div></div><div class="r">${right}</div></a>`;
+}
+function renderAct(more) {
+  const show = actAll ? ACT : ACT.slice(0, 8);
+  $("acts").innerHTML = ACT.length ? show.map(actRow).join("") : '<div class="hint">No transactions yet.</div>';
+  $("actMore").hidden = actAll || ACT.length <= 8; $("actMore").textContent = `Show all ${ACT.length}${more ? "+" : ""}`;
+  $("actCount").textContent = ACT.length ? `${ACT.length}${more ? "+" : ""} transactions` : "";
+  $("cTx").textContent = ACT.length ? `${ACT.length}${more ? "+" : ""}` : "—";
+  const d = ACT.find((t) => t.method === "__deploy"); if (d) $("cDep").textContent = `${when(Date.parse(d.timestamp) / 1000)} · ${first(d.from?.hash)}`;
+}
+$("actMore").addEventListener("click", () => { actAll = true; renderAct(); });
+activity(); setInterval(activity, 60000);
 if (window.ethereum) {
-  window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (c) reset("MetaMask disconnected this site."); return; } c = null; connect(); });
-  window.ethereum.on?.("chainChanged", () => { c = null; connect(); });
-  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); }).catch(() => {});
-} else $("who").textContent = "MetaMask not found";
+  window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (me) reset("MetaMask disconnected this site."); return; } c = null; connect(); });
+  window.ethereum.on?.("chainChanged", () => { if (me) { c = null; connect(); } });
+  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else readOnly(); }).catch(() => readOnly());
+} else { $("who").textContent = "MetaMask not found"; readOnly(); }
 setInterval(tick, 30000); setInterval(() => { if (c && !busy) load().catch(() => {}); }, 20000);
 }
 </script>
