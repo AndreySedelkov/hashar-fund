@@ -683,7 +683,7 @@ function colParts(i, inModal) {
   const pic = VIS[vk].fn(p, q, true);
   // money left in this collection: a line that slopes down with every paid payment; a proposal still waiting for seal 2 is drawn dashed
   let burn = "";
-  if (pays.length && k.raised > 0n) { const R0 = Number(ethers.formatEther(k.raised)), pts = [R0], pend = []; let L = R0;
+  if ((pays.length || full) && k.raised > 0n) { const R0 = Number(ethers.formatEther(k.raised)), pts = [R0], pend = []; let L = R0;
     pays.filter(([r]) => r.paid).forEach(([r]) => { L -= Number(ethers.formatEther(r.amount)); pts.push(Math.max(0, L)); });
     let L2 = L; pays.filter(([r]) => !r.paid).forEach(([r]) => { L2 -= Number(ethers.formatEther(r.amount)); pend.push(Math.max(0, L2)); });
     const n = pts.length + pend.length - 1 || 1, W = 300, H = 80, X = (j) => (j / n) * W, Y = (v) => 6 + (1 - v / R0) * (H - 12);
