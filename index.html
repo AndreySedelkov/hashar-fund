@@ -34,7 +34,7 @@ a{color:var(--teal)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkF" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="11" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.8" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<svg id="inkDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkF" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="11" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.8" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
 <style>
 .top{background:var(--teal);color:#fff;position:relative;overflow:hidden}
@@ -240,7 +240,10 @@ code.hx{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--teal);b
 .plateqr:hover{border-color:var(--teal)}.plate .plateqr svg.qr{width:76px;height:76px;max-height:none;flex:none}.plateqr b{display:block;font-size:14px}.plateqr span{font-size:12px;color:var(--mut)}
 .qrbig{display:grid;justify-items:center;gap:14px;padding:6px 24px 24px;text-align:center}.qrbig .qr{width:min(300px,70vw);height:auto;border:10px solid #fff;border-radius:16px}
 .qrbig ol{text-align:left;margin:0;padding-left:20px;font-size:14px;line-height:1.7}.qrbig .mono{color:var(--mut);font-size:12px}
-@media print{body *{visibility:hidden!important}#rcDlg,#rcDlg *{visibility:visible!important}#rcDlg{position:fixed;inset:0;margin:auto;box-shadow:none;width:520px}.rc-btns{display:none!important}}
+#printArea{display:none}
+@media print{@page{size:A4;margin:14mm}:root,:root[data-theme]{color-scheme:light!important}html,body{background:#fff!important}body>:not(#printArea):not(#inkDefs){display:none!important}
+#printArea{display:block!important;color-scheme:light;color:#10292b;background:#fff}#printArea .rc{max-width:150mm;margin:0 auto;padding:0;background:#fff;break-inside:avoid}
+#printArea a{color:#0d5d61;text-decoration:none}#printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .rq h3{font-size:17px}.rq .big{font:800 24px Manrope,sans-serif;white-space:nowrap;text-align:right}
 .seals{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
 .seal{display:flex;align-items:center;gap:8px;font-size:13px}.seal svg{flex:none}.seal small{display:block;color:var(--mut);font-size:11px;font-weight:700}
@@ -298,6 +301,7 @@ a.btn.tl{background:var(--teal);border-color:var(--teal);color:#fff}a.btn:hover{
   <footer data-i>Everything on this page is read from and written to contract <a href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -656,7 +660,7 @@ function openReceipt(i) { if (!S || !S.rqs[i]) return; const r = S.rqs[i], col =
     <div class="rc-seals"><figure>${sealSVG(r.proposer, 104)}<small>${tr("Seal 1 · proposed")}</small>${esc(first(r.proposer))}</figure><div class="okstamp"><b>${tr("Approved")}</b><small>${tr("2 of 2 seals · paid")}</small></div><figure>${sealSVG(r.approver, 104)}<small>${tr("Seal 2 · approved")}</small>${esc(first(r.approver))}</figure></div>
     <div class="rc-foot">${qrSVG(link, 74)}<div>${tr("Scan to check this payment on Etherscan. Sepolia test network, contract {c} — test ETH, no real money.", { c: short(CONTRACT) })}</div></div>`;
   $("rcDlg").showModal(); }
-$("rcPrint").addEventListener("click", () => window.print()); $("rcClose").addEventListener("click", () => $("rcDlg").close());
+$("rcPrint").addEventListener("click", () => { $("printArea").innerHTML = `<div class="rc">${$("rcBody").innerHTML}</div>`; $("rcDlg").close(); setTimeout(() => { try { window.print(); } catch (e) {} }, 60); }); $("rcClose").addEventListener("click", () => $("rcDlg").close());
 $("rcDlg").addEventListener("click", (e) => { if (e.target === $("rcDlg")) $("rcDlg").close(); });
 function openQR() { $("qrBody").innerHTML = `${qrSVG(GIVE_LINK, 300) || `<p>${tr("QR could not be drawn here.")}</p>`}<ol><li>${tr("Point the phone camera at the code.")}</li><li>${tr("It opens this site inside the MetaMask app.")}</li><li>${tr("Pick an amount and press Give — the plate fills up here.")}</li></ol><div class="mono">${esc(SITE)}</div>`; $("qrDlg").showModal(); }
 $("qrX").addEventListener("click", () => $("qrDlg").close()); $("qrDlg").addEventListener("click", (e) => { if (e.target === $("qrDlg")) $("qrDlg").close(); });
