@@ -98,6 +98,8 @@ section.sec{padding:44px 0 8px}
 .sh h2{font-size:clamp(26px,3vw,36px);font-weight:800}.sh p{margin:6px 0 0;color:var(--mut);max-width:62ch}
 .lay{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:1000px){.lay{grid-template-columns:1fr}}
+.lay>div:last-child{align-self:stretch;display:flex;flex-direction:column}.lay>div:last-child>.panel:last-child{flex:1}
+.lay>div:last-child:has(>#closeBox[style*="none"])>.panel:first-child{flex:1}.lay>.panel:last-child{align-self:stretch}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
 .panel h3{font-size:17px;margin-bottom:6px}.panel label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 .hint{font-size:13px;color:var(--mut);margin:10px 0 0}
