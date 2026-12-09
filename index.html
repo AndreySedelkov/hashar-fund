@@ -34,6 +34,7 @@ a{color:var(--teal)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkF" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="11" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.8" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
 <style>
 .top{background:var(--teal);color:#fff;position:relative;overflow:hidden}
@@ -41,7 +42,7 @@ a{color:var(--teal)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;position:relative;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:800 17px Syne,sans-serif}
 .wal{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.wal button{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}.wal button.go{background:var(--pom);border-color:var(--pom)}
+.wal button{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}.wal button.go{background:var(--pom);border-color:var(--pom)}#lang{width:auto;min-height:44px;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-weight:800;padding:0 10px}#lang option{color:#10292b}.wal button[aria-pressed=true]{background:#fff;color:var(--teal);border-color:#fff}
 .who{font-size:13px;color:#d6efec;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pill{border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}.pill.o{background:#fff;color:var(--teal)}.pill.l{background:var(--apr);color:#3a2404}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:20px 0 56px;position:relative}
@@ -65,12 +66,12 @@ a{color:var(--teal)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font
   <div class="wrap">
     <div class="bar">
       <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="7" width="16" height="16" fill="#e9a23b"/><rect x="7" y="7" width="16" height="16" fill="#e9a23b" transform="rotate(45 15 15)"/><circle cx="15" cy="15" r="4" fill="#cf2f48"/></svg>Navbahor Hashar</div>
-      <div class="wal"><span class="who" id="who">Not connected</span><button class="go" id="connect">Connect MetaMask</button><button id="disc" hidden>Disconnect</button><button id="theme" type="button" style="display:inline-flex;align-items:center;gap:6px">Dark</button></div>
+      <div class="wal"><span data-i class="who" id="who">Not connected</span><button class="go" id="connect">Connect MetaMask</button><button data-i id="disc" hidden>Disconnect</button><select id="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="uz">UZ</option></select><button id="hood" type="button" aria-pressed="false" title="Under the hood"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span data-i id="hoodL">Code</span></button><button id="theme" type="button" style="display:inline-flex;align-items:center;gap:6px">Dark</button></div>
     </div>
     <div class="hero">
       <div>
-        <h1>The street collects together. Two leaders sign every payment.</h1>
-        <p class="lead">Neighbours of Navbahor mahalla elect three leaders, give to one collection at a time, and money leaves the contract only when two different leaders sign the same request. Every step is a public Sepolia transaction.</p>
+        <h1 data-i>The street collects together. Two leaders sign every payment.</h1>
+        <p data-i class="lead">Neighbours of Navbahor mahalla elect three leaders, give to one collection at a time, and money leaves the contract only when two different leaders sign the same request. Every step is a public Sepolia transaction.</p>
         <div class="nums" id="nums"><div><b>—</b>in the fund</div><div><b>—</b>votes</div><div><b>—</b>collections</div><div><b>—</b>payments</div></div>
       </div>
       <div class="plate" id="plate"><div class="ring"></div><div id="plateBody"><div style="padding:40px 10px;text-align:center;color:var(--mut)">Connect MetaMask to see what the street is collecting for.</div></div></div>
@@ -88,9 +89,9 @@ a{color:var(--teal)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font
 </style>
 <main class="wrap">
   <div class="rail">
-    <div class="st" id="s1"><i>1</i><b>Elect three leaders</b><span id="s1t">Voting until 13 Dec, 23:59</span></div>
-    <div class="st" id="s2"><i>2</i><b>Give to a collection</b><span id="s2t">Opens after the election</span></div>
-    <div class="st" id="s3"><i>3</i><b>Pay with 2 of 3 seals</b><span id="s3t">A leader proposes, another approves</span></div>
+    <div class="st" id="s1"><i>1</i><b data-i>Elect three leaders</b><span data-i id="s1t">Voting until 13 Dec, 23:59</span></div>
+    <div class="st" id="s2"><i>2</i><b data-i>Give to a collection</b><span data-i id="s2t">Opens after the election</span></div>
+    <div class="st" id="s3"><i>3</i><b data-i>Pay with 2 of 3 seals</b><span data-i id="s3t">A leader proposes, another approves</span></div>
   </div>
 
 <style>
@@ -127,17 +128,19 @@ section.sec{padding:44px 0 8px}
 .cd{font:700 14px Manrope,sans-serif;color:var(--teal);white-space:nowrap}
 </style>
   <section class="sec" id="election">
-    <div class="sh"><div><h2>Election</h2><p>Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first. Tap a resident to see who voted for them.</p></div><div class="cd" id="countdown"></div></div>
+    <div class="sh"><div><h2 data-i>Election</h2><p data-i>Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first. Tap a resident to see who voted for them.</p></div><div class="cd" id="countdown"></div></div>
     <div class="lay">
-      <div class="people" id="people"><div class="hint">Connect MetaMask to load the eight residents from the contract.</div></div>
+      <div class="people" id="people"><div data-i class="hint">Connect MetaMask to load the eight residents from the contract.</div></div>
       <div>
-        <div class="panel"><h3>Your vote</h3>
-          <label for="cand">Candidate</label><select id="cand"></select>
-          <div style="margin-top:14px"><button class="full go" id="voteBtn" disabled>Vote</button></div>
-          <p class="hint" id="voteHint">Connect a resident address to vote.</p></div>
-        <div class="panel" id="closeBox" style="margin-top:14px"><h3>Close the election</h3>
-          <button class="full tl" id="closeBtn" disabled>Close election</button>
-          <p class="hint" id="closeHint">Organiser only — after 13 Dec, or as soon as all eight have voted, and at least half voted.</p></div>
+        <div class="panel"><h3 data-i>Your vote</h3>
+          <label data-i for="cand">Candidate</label><select id="cand"></select>
+          <div style="margin-top:14px"><button data-i class="full go" id="voteBtn" disabled>Vote</button></div>
+          <code class="hx">vote(address candidate) — checked with staticCall first, then sent</code>
+          <p data-i class="hint" id="voteHint">Connect a resident address to vote.</p></div>
+        <div class="panel" id="closeBox" style="margin-top:14px"><h3 data-i>Close the election</h3>
+          <button data-i class="full tl" id="closeBtn" disabled>Close election</button>
+          <code class="hx">closeElection() — organiser only; picks the top three by votes</code>
+          <p data-i class="hint" id="closeHint">Organiser only — after 13 Dec, or as soon as all eight have voted, and at least half voted.</p></div>
       </div>
     </div>
   </section>
@@ -155,21 +158,23 @@ label.vis svg{width:100%;height:auto}.picker input:checked+label.vis{border-colo
 @media(max-width:380px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
   <section class="sec" id="collections">
-    <div class="sh"><div><h2>Collections</h2><p>A leader opens a collection for one purpose and picks how it is drawn. Gifts go to the open one, at most 0.001 ETH each; the next opens when it is full or its 14 days are over.</p></div></div>
+    <div class="sh"><div><h2 data-i>Collections</h2><p data-i>A leader opens a collection for one purpose and picks how it is drawn. Gifts go to the open one, at most 0.001 ETH each; the next opens when it is full or its 14 days are over.</p></div></div>
     <div class="lay">
       <div class="cols" id="cols"></div>
       <div>
-        <div class="panel"><h3>Give to the open collection</h3>
-          <label for="amt">Amount, ETH (max 0.001)</label>
-          <div class="giverow"><input id="amt" type="number" min="0" max="0.001" step="0.0001" value="0.0005"><button class="go" id="giveBtn" disabled>Give</button></div>
+        <div class="panel"><h3 data-i>Give to the open collection</h3>
+          <label data-i for="amt">Amount, ETH (max 0.001)</label>
+          <div class="giverow"><input id="amt" type="number" min="0" max="0.001" step="0.0001" value="0.0005"><button data-i class="go" id="giveBtn" disabled>Give</button></div>
           <div class="quick" id="quick"><button data-q="0.0002">0.0002</button><button data-q="0.0005">0.0005</button><button data-q="0.001">0.001</button></div>
-          <p class="hint" id="giveHint">There is no open collection yet.</p></div>
-        <div class="panel" style="margin-top:14px"><h3>Open a collection</h3>
-          <label for="cWhat">What is it for</label><input id="cWhat" maxlength="100" placeholder="Plov for 40 people">
-          <label for="cGoal">Goal, ETH</label><input id="cGoal" type="number" min="0" step="0.0001" value="0.001">
-          <label>How it fills up</label><div class="picker" id="picker"></div>
-          <div style="margin-top:14px"><button class="full tl" id="openBtn" disabled>Open collection</button></div>
-          <p class="hint" id="openHint">Only the three elected leaders can open a collection.</p></div>
+          <code class="hx">give() payable — msg.value = amount, at most MAX_GIFT = 0.001 ether</code><button class="full" id="qrBtn" style="margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span data-i id="qrBtnL">Give from a phone · QR</span></button>
+          <p data-i class="hint" id="giveHint">There is no open collection yet.</p></div>
+        <div class="panel" style="margin-top:14px"><h3 data-i>Open a collection</h3>
+          <label data-i for="cWhat">What is it for</label><input id="cWhat" maxlength="100" placeholder="Plov for 40 people" data-ip>
+          <label data-i for="cGoal">Goal, ETH</label><input id="cGoal" type="number" min="0" step="0.0001" value="0.001">
+          <label data-i>How it fills up</label><div class="picker" id="picker"></div>
+          <div style="margin-top:14px"><button data-i class="full tl" id="openBtn" disabled>Open collection</button></div>
+          <code class="hx">openCollection(string what, uint256 goalWei) — what = "[look] text"</code>
+          <p data-i class="hint" id="openHint">Only the three elected leaders can open a collection.</p></div>
       </div>
     </div>
   </section>
@@ -188,6 +193,37 @@ label.vis svg{width:100%;height:auto}.picker input:checked+label.vis{border-colo
 .estat{font-size:12.5px;font-weight:800;color:var(--teal);margin:2px 0 0}
 .sealart{display:flex;align-items:center;gap:10px;margin-bottom:4px}.sealart .ar{color:var(--mut);font:800 22px Manrope,sans-serif}
 .rq{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center}
+.rq.thud{animation:thud .4s .28s ease-out}@keyframes thud{30%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
+.rq-id{font:800 12px Manrope,sans-serif;color:var(--mut)}
+.seals2{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}.seals2 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;width:128px}
+.seals2 figcaption{font-size:13px;font-weight:700;line-height:1.3}.seals2 figcaption small{display:block;color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sealsvg{flex:none;display:block}.sealsvg.stamp{animation:stamp .55s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-16deg);opacity:0}55%{transform:scale(.9);opacity:1}100%{transform:scale(1)}}
+.seal0{flex:none;color:var(--mut)}.seal0 circle{animation:wait 2.4s ease-in-out infinite}@keyframes wait{50%{opacity:.45}}
+.rq-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.prog{display:grid;gap:5px;justify-items:end}.prog .bars{display:flex;gap:4px}.prog .bars i{width:34px;height:7px;border-radius:99px;background:var(--line)}.prog .bars i.on{background:var(--pom)}
+.prog span{font:800 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.okstamp{display:inline-grid;justify-items:center;color:var(--ok);border:3px solid currentColor;border-radius:10px;padding:5px 12px 4px;transform:rotate(-7deg);filter:url(#inkF);line-height:1.05}
+.okstamp b{font:800 19px Syne,sans-serif;letter-spacing:.08em;text-transform:uppercase}.okstamp small{font:800 9.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.okstamp.stamp{animation:okst .5s .35s cubic-bezier(.2,1.35,.4,1) both}@keyframes okst{0%{transform:scale(2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-7deg);opacity:1}}
+.hx{display:none!important}:root.hood .hx{display:block!important}
+code.hx{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--teal);background:var(--tl);border-radius:8px;padding:5px 9px;margin-top:8px;overflow-wrap:anywhere;text-align:left}
+.dlgw{border:0;padding:0;border-radius:22px;width:min(520px,calc(100% - 28px));background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.dlgw::backdrop{background:rgba(8,20,20,.55);backdrop-filter:blur(2px)}.dlgw[open]{animation:dlg .22s ease-out}
+.rc{padding:22px 24px 20px;position:relative}.rc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px dashed var(--line);padding-bottom:14px}
+.rc-top .brand{color:var(--ink);font-size:15px}.rc-no{font:800 12px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:right}
+.rc-amt{font:800 38px Manrope,sans-serif;margin:16px 0 2px;line-height:1}.rc-to{color:var(--mut);font-size:14px}
+.rc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:16px 0;font-size:13.5px}.rc dt{color:var(--mut)}.rc dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.rc-seals{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:2px dashed var(--line);padding-top:14px;flex-wrap:wrap}
+.rc-seals figure{margin:0;text-align:center;font-size:11.5px;font-weight:700}.rc-seals figure small{display:block;color:var(--mut);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.rc-foot{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:11.5px;color:var(--mut)}.rc-foot .qr{flex:none;border-radius:8px}
+.rc-btns{display:flex;gap:8px;padding:0 24px 22px}.rc-btns button{flex:1}
+.qr{display:block;border-radius:10px}
+.plateqr{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border:1.5px dashed var(--line);border-radius:16px;cursor:pointer;background:none;width:100%;text-align:left;min-height:0;font-weight:400;color:var(--ink)}
+.plateqr:hover{border-color:var(--teal)}.plate .plateqr svg.qr{width:76px;height:76px;max-height:none;flex:none}.plateqr b{display:block;font-size:14px}.plateqr span{font-size:12px;color:var(--mut)}
+.qrbig{display:grid;justify-items:center;gap:14px;padding:6px 24px 24px;text-align:center}.qrbig .qr{width:min(300px,70vw);height:auto;border:10px solid #fff;border-radius:16px}
+.qrbig ol{text-align:left;margin:0;padding-left:20px;font-size:14px;line-height:1.7}.qrbig .mono{color:var(--mut);font-size:12px}
+@media print{body *{visibility:hidden!important}#rcDlg,#rcDlg *{visibility:visible!important}#rcDlg{position:fixed;inset:0;margin:auto;box-shadow:none;width:520px}.rc-btns{display:none!important}}
 .rq h3{font-size:17px}.rq .big{font:800 24px Manrope,sans-serif;white-space:nowrap;text-align:right}
 .seals{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
 .seal{display:flex;align-items:center;gap:8px;font-size:13px}.seal svg{flex:none}.seal small{display:block;color:var(--mut);font-size:11px;font-weight:700}
@@ -197,17 +233,18 @@ footer{padding:48px 0 90px;color:var(--mut);font-size:13px;border-top:1.5px soli
 #toast a{color:inherit;font-weight:800}#toast.err{background:var(--pom);color:#fff}
 </style>
   <section class="sec" id="requests">
-    <div class="sh"><div><h2>Payments</h2><p>Seal one: a leader proposes. Seal two: a different leader approves, and the money goes out in the same transaction. A leader can never be paid.</p></div></div>
+    <div class="sh"><div><h2 data-i>Payments</h2><p data-i>Seal one: a leader proposes. Seal two: a different leader approves, and the money goes out in the same transaction. A leader can never be paid.</p></div></div>
     <div class="lay">
       <div class="rqs" id="rqs"></div>
-      <div class="panel"><h3>Propose a payment</h3>
-        <label for="pCol">From collection</label><select id="pCol"></select>
-        <label for="pWhat">What</label><input id="pWhat" maxlength="120" placeholder="10 shovels, hardware shop at Chorsu">
-        <label for="pTo">Recipient</label><select id="pTo"></select>
-        <div id="pToOther" hidden><label for="pToAddr">Recipient address</label><input id="pToAddr" class="mono" placeholder="0x… a shop, a cook — anyone but a leader" autocomplete="off" spellcheck="false"></div>
-        <label for="pAmt">Amount, ETH (max 0.001)</label><input id="pAmt" type="number" min="0" max="0.001" step="0.0001" value="0.001">
-        <div style="margin-top:14px"><button class="full tl" id="propBtn" disabled>Propose</button></div>
-        <p class="hint" id="propHint">Leaders only, from a full collection with money left.</p></div>
+      <div class="panel"><h3 data-i>Propose a payment</h3>
+        <label data-i for="pCol">From collection</label><select id="pCol"></select>
+        <label data-i for="pWhat">What</label><input id="pWhat" maxlength="120" placeholder="10 shovels, hardware shop at Chorsu" data-ip>
+        <label data-i for="pTo">Recipient</label><select id="pTo"></select>
+        <div id="pToOther" hidden><label data-i for="pToAddr">Recipient address</label><input id="pToAddr" class="mono" placeholder="0x… a shop, a cook — anyone but a leader" data-ip autocomplete="off" spellcheck="false"></div>
+        <label data-i for="pAmt">Amount, ETH (max 0.001)</label><input id="pAmt" type="number" min="0" max="0.001" step="0.0001" value="0.001">
+        <div style="margin-top:14px"><button data-i class="full tl" id="propBtn" disabled>Propose</button></div>
+        <code class="hx">propose(uint256 collection, string what, address to, uint256 amount) — seal 1</code>
+        <p data-i class="hint" id="propHint">Leaders only, from a full collection with money left.</p></div>
     </div>
   </section>
 
@@ -226,24 +263,27 @@ a.btn.tl{background:var(--teal);border-color:var(--teal);color:#fff}a.btn:hover{
 @media(max-width:600px){.act{grid-template-columns:36px minmax(0,1fr);}.act .r{grid-column:2;text-align:left}}
 </style>
   <section class="sec" id="activity">
-    <div class="sh"><div><h2>Activity</h2><p>Every transaction sent to the contract, newest first. Each row opens on Etherscan, so anyone can check who did what.</p></div><div class="cd" id="actCount"></div></div>
+    <div class="sh"><div><h2 data-i>Activity</h2><p data-i>Every transaction sent to the contract, newest first. Each row opens on Etherscan, so anyone can check who did what.</p></div><div class="cd" id="actCount"></div></div>
     <div class="lay">
-      <div><div class="acts" id="acts"><div class="hint">Loading the history…</div></div><button class="full" id="actMore" hidden>Show all</button></div>
-      <div class="panel"><h3>The contract</h3>
+      <div><div class="acts" id="acts"><div data-i class="hint">Loading the history…</div></div><button data-i class="full" id="actMore" hidden>Show all</button></div>
+      <div class="panel"><h3 data-i>The contract</h3>
         <div class="mono" style="font-size:13px;word-break:break-all;margin-top:6px">0x5c5C6f792a526A954d7E186F5124cF8A1B922755</div>
-        <dl class="ckv"><dt>Network</dt><dd>Sepolia testnet</dd><dt>Source code</dt><dd>verified ✓</dd><dt>Deployed</dt><dd id="cDep">by Andrey Sedelkov</dd><dt>Transactions</dt><dd id="cTx">—</dd></dl>
-        <a class="btn tl" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755" target="_blank" rel="noopener">All transactions on Etherscan ↗</a>
-        <a class="btn" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755#code" target="_blank" rel="noopener">Source code ↗</a>
-        <a class="btn" href="https://github.com/AndreySedelkov/hashar-fund" target="_blank" rel="noopener">This site on GitHub ↗</a>
-        <p class="hint">History is read from the public Blockscout explorer; balances and votes come straight from the contract.</p></div>
+        <dl class="ckv"><dt data-i>Network</dt><dd data-i>Sepolia testnet</dd><dt data-i>Source code</dt><dd data-i>verified ✓</dd><dt data-i>Deployed</dt><dd data-i id="cDep">by Andrey Sedelkov</dd><dt data-i>Transactions</dt><dd id="cTx">—</dd></dl>
+        <a class="btn tl" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755" target="_blank" rel="noopener" data-i>All transactions on Etherscan ↗</a>
+        <a class="btn" href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755#code" target="_blank" rel="noopener" data-i>Source code ↗</a>
+        <a class="btn" href="https://github.com/AndreySedelkov/hashar-fund" target="_blank" rel="noopener" data-i>This site on GitHub ↗</a>
+        <p data-i class="hint">History is read from the public Blockscout explorer; balances and votes come straight from the contract.</p></div>
     </div>
   </section>
+  <dialog id="rcDlg" class="dlgw" aria-label="Receipt"><div class="rc" id="rcBody"></div><div class="rc-btns"><button data-i class="tl" id="rcPrint">Print / save as PDF</button><button data-i id="rcClose">Close</button></div></dialog>
+  <dialog id="qrDlg" class="dlgw" aria-labelledby="qrHead"><div class="dlg-h"><div class="av" style="background:var(--pom)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><div><h3 data-i id="qrHead">Give from your phone</h3><div data-i class="a">Scan with the phone camera</div></div><button class="dlg-x" id="qrX" aria-label="Close">×</button></div><div class="qrbig" id="qrBody"></div></dialog>
   <dialog id="pvDlg" aria-labelledby="dlgHead"><div class="dlg-h" id="dlgHead"></div><div class="dlg-b" id="dlgBody"></div></dialog>
-  <footer>Everything on this page is read from and written to contract <a href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.</footer>
+  <footer data-i>Everything on this page is read from and written to contract <a href="https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
 const CONTRACT = "0x5c5C6f792a526A954d7E186F5124cF8A1B922755", SEPOLIA = "0xaa36a7", SCAN = "https://sepolia.etherscan.io", ZERO = "0x0000000000000000000000000000000000000000";
@@ -261,13 +301,19 @@ const ABI = ["function organiser() view returns (address)", "function ELECTION_E
   "function moneyLeft() view returns (uint256)", "function vote(address candidate)", "function closeElection()", "function openCollection(string what, uint256 goalWei) returns (uint256)",
   "function give() payable", "function refund(uint256 id)", "function propose(uint256 collection, string what, address to, uint256 amount) returns (uint256)", "function approve(uint256 id)"];
 const $ = (id) => document.getElementById(id);
+const tr = (s, v) => { let r = (TR[LANG] && TR[LANG][s]) || s; if (v) r = r.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ""); return r; };
+let LANG = "en"; try { const l = localStorage.getItem("hashar-lang"); if (l === "ru" || l === "uz") LANG = l; } catch {}
+const TR = {"ru": {"+{n} more — still being indexed": "ещё +{n} — пока индексируются", "0x… a shop, a cook — anyone but a leader": "0x… магазин, повар — кто угодно, кроме лидера", "10 shovels, hardware shop at Chorsu": "10 лопат, хозмаг на Чорсу", "2 of 2 seals · paid": "2 из 2 печатей · оплачено", "A different leader approves — the money goes out in the same transaction.": "Другой лидер подтверждает — деньги уходят в той же транзакции.", "A gift is more than 0 and at most 0.001 ETH.": "Взнос — больше 0 и не больше 0.001 ETH.", "A leader cannot be paid (rule 5).": "Лидеру платить нельзя (правило 5).", "A leader opens a collection for one purpose and picks how it is drawn. Gifts go to the open one, at most 0.001 ETH each; the next opens when it is full or its 14 days are over.": "Лидер открывает сбор на одну цель и выбирает, как он рисуется. Взносы идут в открытый сбор, не больше 0.001 ETH за раз; следующий открывается, когда этот полон или прошли его 14 дней.", "A leader opens it: what it is for, the goal in ETH, and one of six looks.": "Лидер открывает его: на что собираем, цель в ETH и одна из шести картинок.", "A leader proposes, another approves": "Один лидер предлагает, другой подтверждает", "A leader proposes: what it is for, who gets paid and how much (up to 0.001 ETH) from a full collection.": "Лидер предлагает: на что, кому и сколько (до 0.001 ETH) из полного сбора.", "Account disconnected.": "Аккаунт отключён.", "Activity": "История", "All transactions on Etherscan ↗": "Все транзакции на Etherscan ↗", "Amount, ETH (max 0.001)": "Сумма, ETH (макс. 0.001)", "Approved": "Одобрено", "Approved by": "Одобрил(а)", "Brick wall": "Кирпичная стена", "By": "Открыл(а)", "Candidate": "Кандидат", "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per gift.": "Исправлено на 0.001 ETH — контракт разрешает не больше 0.001 ETH за один взнос.", "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per payment.": "Исправлено на 0.001 ETH — контракт разрешает не больше 0.001 ETH за одну выплату.", "Choose a collection and write what it pays for.": "Выберите сбор и напишите, за что платим.", "Close": "Закрыть", "Close election": "Закрыть выборы", "Close the election": "Завершить выборы", "Closes in {d}d {h}h {m}m": "До конца {d} д {h} ч {m} мин", "Code": "Код", "Code view off.": "Режим кода выключен.", "Coin jar": "Копилка", "Collection #{i}": "Сбор №{i}", "Collections": "Сборы", "Collections open after the election.": "Сборы открываются после выборов.", "Connect MetaMask": "Подключить MetaMask", "Connect MetaMask to give.": "Подключите MetaMask, чтобы скинуть.", "Connect MetaMask to load the collections.": "Подключите MetaMask, чтобы загрузить сборы.", "Connect MetaMask to load the eight residents from the contract.": "Подключите MetaMask, чтобы загрузить восемь жителей из контракта.", "Connect MetaMask to load the payments.": "Подключите MetaMask, чтобы загрузить выплаты.", "Connect MetaMask to see the live collection.": "Подключите MetaMask, чтобы увидеть живой сбор.", "Connect MetaMask with a resident address to vote.": "Чтобы голосовать, подключите MetaMask с адресом жителя.", "Connect a resident address to vote.": "Чтобы голосовать, подключите адрес жителя.", "Dark": "Тёмная", "Deployed": "Задеплоен", "Disconnect": "Отключить", "Disconnected here. To remove the site fully: MetaMask → Connected sites.": "Отключено здесь. Чтобы убрать сайт совсем: MetaMask → Подключённые сайты.", "Done — the leaders are elected.": "Готово — лидеры выбраны.", "Each collection is one shared goal — plov for the wedding, shovels for the yard — drawn as it fills up.": "Каждый сбор — одна общая цель: плов на свадьбу, лопаты для двора. Картинка наполняется по мере сбора.", "Elect three leaders": "Выбрать трёх лидеров", "Election": "Выборы", "Election closed": "Выборы завершены", "Ends": "До", "Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first. Tap a resident to see who voted for them.": "У каждого жителя один голос, за себя голосовать нельзя. Трое с наибольшим числом голосов становятся лидерами; при равенстве побеждает тот, кто выше в списке. Нажмите на жителя, чтобы увидеть, кто за него голосовал.", "Every transaction sent to the contract, newest first. Each row opens on Etherscan, so anyone can check who did what.": "Все транзакции контракта, новые сверху. Каждая строка открывается на Etherscan — любой может проверить, кто что сделал.", "Everything on this page is read from and written to contract <a href=\"https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755\">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.": "Всё на этой странице читается из контракта <a href=\"https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755\">0x5c5C…2755</a> в Sepolia и пишется в него через ваш MetaMask; сама страница ничего не хранит. Картинка сбора хранится коротким тегом вроде [shovels] в начале описания; сбор без тега рисуется копилкой. Только тестовая сеть — никаких настоящих денег. SOC4190 · Team 21.", "From": "Из", "From collection": "Из сбора", "Full — leaders can spend it with two seals. Not full in 14 days — everyone can take their gift back.": "Набран — лидеры тратят его с двумя печатями. Не набран за 14 дней — каждый забирает свой взнос.", "Give": "Скинуть", "Give from a phone · QR": "Скинуть с телефона · QR", "Give from your phone": "Скинуть с телефона", "Give to a collection": "Скинуться в сбор", "Give to the open collection": "Скинуться в открытый сбор", "Give {v}": "Взнос {v}", "Goal, ETH": "Цель, ETH", "Goes to #{i} “{w}”. Still needed: {v}.": "Пойдёт в №{i} «{w}». Осталось собрать: {v}.", "History could not be loaded here": "Историю не удалось загрузить", "History is read from the public Blockscout explorer; balances and votes come straight from the contract.": "История берётся из публичного обозревателя Blockscout; балансы и голоса — напрямую из контракта.", "How it fills up": "Как наполняется", "It opens this site inside the MetaMask app.": "Сайт откроется внутри приложения MetaMask.", "LEADER": "ЛИДЕР", "Leader": "Лидер", "Leaders can never pay themselves; anyone can check each payment on Etherscan.": "Лидеры не могут платить себе; любую выплату можно проверить на Etherscan.", "Leaders connect MetaMask to open a collection.": "Лидеры открывают сбор через MetaMask.", "Leaders connect MetaMask to propose a payment.": "Лидеры предлагают выплату через MetaMask.", "Leaders only, from a full collection with money left.": "Только лидеры, из полного сбора с остатком денег.", "Leaders: {l}": "Лидеры: {l}", "Left": "Осталось", "Light": "Светлая", "Loading the history…": "Загружаем историю…", "MetaMask disconnected this site.": "MetaMask отключил этот сайт.", "MetaMask not found": "MetaMask не найден", "MetaMask was not found. Open this page in Chrome with MetaMask.": "MetaMask не найден. Откройте страницу в Chrome с MetaMask.", "Money leaves the fund only with two seals from two different leaders — every payment is listed here with both names.": "Деньги уходят из фонда только с двумя печатями двух разных лидеров — каждая выплата видна здесь с обоими именами.", "Needs a full collection with money left.": "Нужен полный сбор с остатком денег.", "Needs: after 13 Dec or all {n} voted (now {v}), and at least half voted.": "Нужно: после 13 декабря или когда проголосуют все {n} (сейчас {v}), и проголосовала хотя бы половина.", "Neighbours give up to 0.001 ETH each; the picture fills up live.": "Соседи скидывают до 0.001 ETH за раз; картинка наполняется вживую.", "Neighbours of Navbahor mahalla elect three leaders, give to one collection at a time, and money leaves the contract only when two different leaders sign the same request. Every step is a public Sepolia transaction.": "Жители махалли Навбахор выбирают трёх лидеров, скидываются в один сбор за раз, а деньги уходят из контракта, только когда два разных лидера подписали один и тот же запрос. Каждый шаг — публичная транзакция в Sepolia.", "Network": "Сеть", "No collection yet — a leader opens the first one and picks its look.": "Сборов пока нет — лидер откроет первый и выберет картинку.", "No gifts yet — be the first.": "Взносов пока нет — будьте первым.", "No payments yet — a leader proposes the first one from a full collection.": "Выплат пока нет — лидер предложит первую из полного сбора.", "No transactions yet.": "Транзакций пока нет.", "No votes yet": "Голосов пока нет", "Nobody has voted for {n} so far.": "За {n} пока никто не голосовал.", "Not connected": "Не подключено", "Only the three elected leaders can open a collection.": "Открыть сбор могут только три выбранных лидера.", "Only the three elected leaders can propose.": "Предлагать выплаты могут только три выбранных лидера.", "Open a collection": "Открыть сбор", "Open collection": "Открыть сбор", "Open on Etherscan ↗": "Открыть на Etherscan ↗", "Opens after the election": "Откроется после выборов", "Opens for 14 days. Pick any goal and how it fills up.": "Открывается на 14 дней. Любая цель и любая картинка.", "Opens in MetaMask · up to 0.001 ETH": "Откроется в MetaMask · до 0.001 ETH", "Organiser": "Организатор", "Organiser only — after 13 Dec, or as soon as all eight have voted, and at least half voted.": "Только организатор — после 13 декабря или как только проголосуют все восемь, и если проголосовала хотя бы половина.", "Other address…": "Другой адрес…", "Pay with 2 of 3 seals": "Платить 2 печатями из 3", "Payment #{i}": "Выплата №{i}", "Payments": "Выплаты", "Payments start once a collection is full.": "Выплаты начнутся, когда сбор наберётся.", "Payments will appear here": "Здесь появятся выплаты", "Pick a candidate, then confirm in MetaMask with “Added protection” off.": "Выберите кандидата и подтвердите в MetaMask с выключенным «Added protection».", "Pick an amount and press Give — the plate fills up here.": "Выберите сумму и нажмите «Скинуть» — картинка здесь наполнится.", "Plov for 40 people": "Плов на 40 человек", "Plov kazan": "Казан плова", "Point the phone camera at the code.": "Наведите камеру телефона на код.", "Preview · one of six looks": "Пример · одна из шести картинок", "Print / save as PDF": "Печать / сохранить в PDF", "Propose": "Предложить", "Propose a payment": "Предложить выплату", "Propose {v}": "Предложить {v}", "Proposed by": "Предложил(а)", "Purpose": "Назначение", "Put seal 2 &amp; pay": "Поставить 2-ю печать и оплатить", "QR could not be drawn here.": "QR-код здесь не нарисовался.", "Raised": "Собрано", "Ready: this picks the three leaders.": "Готово: это выберет трёх лидеров.", "Receipt": "Квитанция", "Recipient": "Получатель", "Recipient address": "Адрес получателя", "Refresh": "Обновить", "Refund from #{i}": "Возврат из №{i}", "Refund my {v}": "Вернуть мои {v}", "Resident": "Житель", "SEAL": "ПЕЧАТЬ", "Scan to check this payment on Etherscan. Sepolia test network, contract {c} — test ETH, no real money.": "Отсканируйте, чтобы проверить выплату на Etherscan. Тестовая сеть Sepolia, контракт {c} — тестовые ETH, не настоящие деньги.", "Scan to give from your phone": "Сканируйте, чтобы скинуть с телефона", "Scan with the phone camera": "Отсканируйте камерой телефона", "Seal 1 of 2": "Печать 1 из 2", "Seal 1 · proposed": "Печать 1 · предложил", "Seal 2 for payment #{i}": "Печать 2 на выплату №{i}", "Seal 2 · approved": "Печать 2 · одобрил", "Seal of {n}": "Печать: {n}", "Seal one: a leader proposes. Seal two: a different leader approves, and the money goes out in the same transaction. A leader can never be paid.": "Печать первая: лидер предлагает. Печать вторая: другой лидер подтверждает, и деньги уходят в той же транзакции. Лидеру платить нельзя.", "Sepolia testnet": "Тестовая сеть Sepolia", "Shovels": "Лопаты", "Show all": "Показать все", "Show all {n}": "Показать все {n}", "Source code": "Исходный код", "Source code ↗": "Исходный код ↗", "Spent": "Потрачено", "Switch MetaMask to Sepolia and press Connect again.": "Переключите MetaMask на Sepolia и нажмите «Подключить» снова.", "That is not an address: 0x and 40 hex characters.": "Это не адрес: нужно 0x и 40 шестнадцатеричных символов.", "The address has a typo (wrong checksum) — copy it again.": "В адресе опечатка (неверная контрольная сумма) — скопируйте заново.", "The contract": "Контракт", "The election is closed.": "Выборы завершены.", "The empty address cannot be paid.": "На пустой адрес платить нельзя.", "The first collection opens after the election — a leader picks one of these looks.": "Первый сбор откроется после выборов — лидер выберет одну из этих картинок.", "The first one can open after the election.": "Первый можно открыть после выборов.", "The full list of transactions is always on Etherscan.": "Полный список транзакций всегда есть на Etherscan.", "The recipient cannot be a leader. Another leader must approve.": "Получатель не может быть лидером. Подтвердить должен другой лидер.", "The street collects together. Two leaders sign every payment.": "Улица собирает вместе. Каждую выплату подписывают два лидера.", "There is no open collection right now.": "Сейчас нет открытого сбора.", "There is no open collection yet.": "Открытого сбора пока нет.", "This address is not a resident — only residents vote.": "Этот адрес не житель — голосуют только жители.", "This site on GitHub ↗": "Этот сайт на GitHub ↗", "To": "Кому", "Transaction": "Транзакция", "Transactions": "Транзакций", "Tree": "Дерево", "Under the hood: each action now shows the contract call it sends.": "Под капотом: у каждого действия теперь виден вызов контракта.", "View only · not connected": "Только просмотр · не подключено", "Visitor": "Гость", "Vote": "Голосовать", "Vote for {n}": "Голос за {n}", "Voting ended on 13 Dec.": "Голосование закончилось 13 декабря.", "Voting period is over": "Время голосования вышло", "Voting until 13 Dec, 23:59": "Голосование до 13 декабря, 23:59", "Wait until the current collection is full or its 14 days are over.": "Подождите, пока текущий сбор наберётся или пройдут его 14 дней.", "Waiting for a leader to open one": "Ждём, пока лидер откроет сбор", "Waiting for a leader to open the first one.": "Ждём, пока лидер откроет первый.", "Water jug": "Кувшин воды", "What": "Что", "What is it for": "На что собираем", "Write the amount like 0.0005": "Напишите сумму, например 0.0005", "Write the amount like 0.001": "Напишите сумму, например 0.001", "Write the goal like 0.001": "Напишите цель, например 0.001", "Write what the collection is for.": "Напишите, на что сбор.", "You cancelled it in MetaMask.": "Вы отменили это в MetaMask.", "You gave": "Вы дали", "You have voted. Thank you!": "Вы проголосовали. Спасибо!", "Your street’s collections will appear here": "Здесь появятся сборы вашей улицы", "Your vote": "Ваш голос", "by Andrey Sedelkov": "Андрей Седелков", "checking…": "проверяем…", "collections": "сборов", "confirm in MetaMask — keep “Added protection” off.": "подтвердите в MetaMask — «Added protection» не включайте.", "done": "готово", "example": "пример", "expired": "истёк", "failed": "ошибка", "full": "полный", "full — ready to spend": "набран — можно тратить", "goal": "цель", "in the fund": "в фонде", "leader": "лидер", "left": "осталось", "no full collection with money left": "нет полного сбора с остатком", "of": "из", "of {g}": "из {g}", "open": "открыт", "open · {n} left": "открыт · осталось {n}", "paid": "оплачено", "paid to {n}": "выплачено: {n}", "payments": "выплат", "payments made": "выплат сделано", "seal 1": "печать 1", "seal 2": "печать 2", "sent, waiting for the block…": "отправлено, ждём блок…", "time is over, givers can refund": "время вышло, можно вернуть взносы", "transaction": "транзакция", "verified ✓": "проверен ✓", "voted": "проголосовал", "votes": "голосов", "waiting": "ждём", "waiting for a second leader": "ждём второго лидера", "you": "вы", "{a} of {b} voted · until {d}": "проголосовали {a} из {b} · до {d}", "{a} paid · {b} waiting for seal two": "оплачено {a} · ждут второй печати {b}", "{n} collection(s) so far": "сборов пока: {n}", "{n} transactions": "транзакций: {n}", "{n} — names could not be loaded": "{n} — имена не загрузились", "{w} called {m}": "{w} вызвал(а) {m}", "{w} closed the election — the three leaders are elected": "{w} завершил(а) выборы — три лидера выбраны", "{w} deployed the contract": "{w} задеплоил(а) контракт", "{w} for {n}": "{w} за {n}", "{w} gave to the open collection": "{w} скинул(а) в открытый сбор", "{w} opened a collection: “{x}”": "{w} открыл(а) сбор: «{x}»", "{w} proposed to pay {r} from #{i}: “{x}”": "{w} предложил(а) заплатить {r} из №{i}: «{x}»", "{w} put seal 2 on payment #{i} — the money was sent": "{w} поставил(а) 2-ю печать на выплату №{i} — деньги ушли", "{w} took their gift back from collection #{i}": "{w} забрал(а) свой взнос из сбора №{i}", "{w} voted for {c}": "{w} проголосовал(а) за {c}"}, "uz": {"+{n} more — still being indexed": "yana +{n} — hali indekslanmoqda", "0x… a shop, a cook — anyone but a leader": "0x… do'kon, oshpaz — yetakchidan boshqa har kim", "10 shovels, hardware shop at Chorsu": "10 ta belkurak, Chorsudagi xo'jalik do'koni", "2 of 2 seals · paid": "2 muhrdan 2 tasi · to'landi", "A different leader approves — the money goes out in the same transaction.": "Boshqa yetakchi tasdiqlaydi — pul shu tranzaksiyaning o'zida o'tadi.", "A gift is more than 0 and at most 0.001 ETH.": "Hissa 0 dan katta va ko'pi bilan 0.001 ETH bo'ladi.", "A leader cannot be paid (rule 5).": "Yetakchiga to'lab bo'lmaydi (5-qoida).", "A leader opens a collection for one purpose and picks how it is drawn. Gifts go to the open one, at most 0.001 ETH each; the next opens when it is full or its 14 days are over.": "Yetakchi bitta maqsad uchun yig'im ochadi va uning rasmini tanlaydi. Hissalar ochiq yig'imga tushadi, har biri ko'pi bilan 0.001 ETH; keyingisi bu to'lganda yoki 14 kuni tugaganda ochiladi.", "A leader opens it: what it is for, the goal in ETH, and one of six looks.": "Yetakchi uni ochadi: nima uchun, maqsad ETH da va oltita rasmdan biri.", "A leader proposes, another approves": "Bir yetakchi taklif qiladi, boshqasi tasdiqlaydi", "A leader proposes: what it is for, who gets paid and how much (up to 0.001 ETH) from a full collection.": "Yetakchi taklif qiladi: to'lgan yig'imdan nima uchun, kimga va qancha (0.001 ETH gacha).", "Account disconnected.": "Hisob uzildi.", "Activity": "Faollik", "All transactions on Etherscan ↗": "Barcha tranzaksiyalar Etherscan'da ↗", "Amount, ETH (max 0.001)": "Miqdor, ETH (ko'pi bilan 0.001)", "Approved": "Tasdiqlandi", "Approved by": "Tasdiqladi", "Brick wall": "G'isht devor", "By": "Ochgan", "Candidate": "Nomzod", "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per gift.": "0.001 ETH ga o'zgartirildi — kontrakt bitta hissaga ko'pi bilan 0.001 ETH ruxsat beradi.", "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per payment.": "0.001 ETH ga o'zgartirildi — kontrakt bitta to'lovga ko'pi bilan 0.001 ETH ruxsat beradi.", "Choose a collection and write what it pays for.": "Yig'imni tanlang va nima uchun to'lanishini yozing.", "Close": "Yopish", "Close election": "Saylovni yopish", "Close the election": "Saylovni yakunlash", "Closes in {d}d {h}h {m}m": "Tugashiga {d} kun {h} soat {m} daqiqa", "Code": "Kod", "Code view off.": "Kod rejimi o'chirildi.", "Coin jar": "Tanga idishi", "Collection #{i}": "Yig'im №{i}", "Collections": "Yig'imlar", "Collections open after the election.": "Yig'imlar saylovdan keyin ochiladi.", "Connect MetaMask": "MetaMask'ni ulash", "Connect MetaMask to give.": "Hissa qo'shish uchun MetaMask'ni ulang.", "Connect MetaMask to load the collections.": "Yig'imlarni yuklash uchun MetaMask'ni ulang.", "Connect MetaMask to load the eight residents from the contract.": "Kontraktdan sakkiz mahalladoshni yuklash uchun MetaMask'ni ulang.", "Connect MetaMask to load the payments.": "To'lovlarni yuklash uchun MetaMask'ni ulang.", "Connect MetaMask to see the live collection.": "Jonli yig'imni ko'rish uchun MetaMask'ni ulang.", "Connect MetaMask with a resident address to vote.": "Ovoz berish uchun mahalladosh manzili bilan MetaMask'ni ulang.", "Connect a resident address to vote.": "Ovoz berish uchun mahalladosh manzilini ulang.", "Dark": "Tungi", "Deployed": "Joylangan", "Disconnect": "Uzish", "Disconnected here. To remove the site fully: MetaMask → Connected sites.": "Bu yerda uzildi. Saytni butunlay olib tashlash uchun: MetaMask → Ulangan saytlar.", "Done — the leaders are elected.": "Tayyor — yetakchilar saylandi.", "Each collection is one shared goal — plov for the wedding, shovels for the yard — drawn as it fills up.": "Har bir yig'im — bitta umumiy maqsad: to'yga osh, hovliga belkurak. Rasm to'lib borgan sari chiziladi.", "Elect three leaders": "Uch yetakchini saylash", "Election": "Saylov", "Election closed": "Saylov yakunlandi", "Ends": "Tugaydi", "Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first. Tap a resident to see who voted for them.": "Har bir mahalladoshning bitta ovozi bor, o'ziga ovoz bera olmaydi. Eng ko'p ovoz olgan uch kishi yetakchi bo'ladi; teng bo'lsa, ro'yxatda yuqoridagisi o'tadi. Kim ovoz berganini ko'rish uchun mahalladoshni bosing.", "Every transaction sent to the contract, newest first. Each row opens on Etherscan, so anyone can check who did what.": "Kontraktga yuborilgan barcha tranzaksiyalar, yangilari yuqorida. Har bir qator Etherscan'da ochiladi — kim nima qilganini istalgan kishi tekshira oladi.", "Everything on this page is read from and written to contract <a href=\"https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755\">0x5c5C…2755</a> on Sepolia through your MetaMask; the page stores nothing. The look of a collection is kept as a short tag such as [shovels] at the start of its description; a collection without one is drawn as a coin jar. Test network only — no real money. SOC4190 · Team 21.": "Bu sahifadagi hamma narsa Sepolia'dagi <a href=\"https://sepolia.etherscan.io/address/0x5c5C6f792a526A954d7E186F5124cF8A1B922755\">0x5c5C…2755</a> kontraktidan o'qiladi va sizning MetaMask'ingiz orqali unga yoziladi; sahifaning o'zi hech narsa saqlamaydi. Yig'im rasmi tavsif boshidagi [shovels] kabi qisqa teg sifatida saqlanadi; tegsiz yig'im tanga idishi bo'lib chiziladi. Faqat test tarmog'i — haqiqiy pul yo'q. SOC4190 · Team 21.", "From": "Qayerdan", "From collection": "Qaysi yig'imdan", "Full — leaders can spend it with two seals. Not full in 14 days — everyone can take their gift back.": "To'ldi — yetakchilar uni ikki muhr bilan sarflaydi. 14 kunda to'lmasa — har kim hissasini qaytarib oladi.", "Give": "Hissa qo'shish", "Give from a phone · QR": "Telefondan hissa · QR", "Give from your phone": "Telefondan hissa qo'shing", "Give to a collection": "Yig'imga hissa qo'shish", "Give to the open collection": "Ochiq yig'imga hissa qo'shing", "Give {v}": "Hissa {v}", "Goal, ETH": "Maqsad, ETH", "Goes to #{i} “{w}”. Still needed: {v}.": "№{i} «{w}» ga tushadi. Yana kerak: {v}.", "History could not be loaded here": "Tarixni yuklab bo'lmadi", "History is read from the public Blockscout explorer; balances and votes come straight from the contract.": "Tarix ochiq Blockscout tadqiqotchisidan olinadi; balans va ovozlar to'g'ridan-to'g'ri kontraktdan.", "How it fills up": "Qanday to'ladi", "It opens this site inside the MetaMask app.": "Sayt MetaMask ilovasi ichida ochiladi.", "LEADER": "YETAKCHI", "Leader": "Yetakchi", "Leaders can never pay themselves; anyone can check each payment on Etherscan.": "Yetakchilar o'zlariga to'lay olmaydi; har bir to'lovni Etherscan'da tekshirish mumkin.", "Leaders connect MetaMask to open a collection.": "Yetakchilar yig'imni MetaMask orqali ochadi.", "Leaders connect MetaMask to propose a payment.": "Yetakchilar to'lovni MetaMask orqali taklif qiladi.", "Leaders only, from a full collection with money left.": "Faqat yetakchilar, puli qolgan to'lgan yig'imdan.", "Leaders: {l}": "Yetakchilar: {l}", "Left": "Qoldi", "Light": "Kunduzgi", "Loading the history…": "Tarix yuklanmoqda…", "MetaMask disconnected this site.": "MetaMask bu saytni uzdi.", "MetaMask not found": "MetaMask topilmadi", "MetaMask was not found. Open this page in Chrome with MetaMask.": "MetaMask topilmadi. Sahifani MetaMask o'rnatilgan Chrome'da oching.", "Money leaves the fund only with two seals from two different leaders — every payment is listed here with both names.": "Pul jamg'armadan faqat ikki xil yetakchining ikki muhri bilan chiqadi — har bir to'lov shu yerda ikkala ism bilan ko'rinadi.", "Needs a full collection with money left.": "Puli qolgan to'lgan yig'im kerak.", "Needs: after 13 Dec or all {n} voted (now {v}), and at least half voted.": "Shart: 13-dekabrdan keyin yoki hamma {n} kishi ovoz berganda (hozir {v}), va kamida yarmi ovoz bergan bo'lsa.", "Neighbours give up to 0.001 ETH each; the picture fills up live.": "Qo'shnilar har safar 0.001 ETH gacha qo'shadi; rasm jonli to'ladi.", "Neighbours of Navbahor mahalla elect three leaders, give to one collection at a time, and money leaves the contract only when two different leaders sign the same request. Every step is a public Sepolia transaction.": "Navbahor mahallasi aholisi uch yetakchini saylaydi, bir vaqtda bitta yig'imga hissa qo'shadi, pul esa kontraktdan faqat ikki xil yetakchi bir so'rovni imzolaganda chiqadi. Har bir qadam — Sepolia'dagi ochiq tranzaksiya.", "Network": "Tarmoq", "No collection yet — a leader opens the first one and picks its look.": "Hali yig'im yo'q — yetakchi birinchisini ochib, rasmini tanlaydi.", "No gifts yet — be the first.": "Hali hissa yo'q — birinchi bo'ling.", "No payments yet — a leader proposes the first one from a full collection.": "Hali to'lov yo'q — yetakchi birinchisini to'lgan yig'imdan taklif qiladi.", "No transactions yet.": "Hali tranzaksiya yo'q.", "No votes yet": "Hali ovoz yo'q", "Nobody has voted for {n} so far.": "Hozircha {n} uchun hech kim ovoz bermagan.", "Not connected": "Ulanmagan", "Only the three elected leaders can open a collection.": "Yig'imni faqat saylangan uch yetakchi ocha oladi.", "Only the three elected leaders can propose.": "To'lovni faqat saylangan uch yetakchi taklif qila oladi.", "Open a collection": "Yig'im ochish", "Open collection": "Yig'im ochish", "Open on Etherscan ↗": "Etherscan'da ochish ↗", "Opens after the election": "Saylovdan keyin ochiladi", "Opens for 14 days. Pick any goal and how it fills up.": "14 kunga ochiladi. Istalgan maqsad va rasmni tanlang.", "Opens in MetaMask · up to 0.001 ETH": "MetaMask'da ochiladi · 0.001 ETH gacha", "Organiser": "Tashkilotchi", "Organiser only — after 13 Dec, or as soon as all eight have voted, and at least half voted.": "Faqat tashkilotchi — 13-dekabrdan keyin yoki sakkiz kishining hammasi ovoz berishi bilan, kamida yarmi ovoz bergan bo'lsa.", "Other address…": "Boshqa manzil…", "Pay with 2 of 3 seals": "3 dan 2 muhr bilan to'lash", "Payment #{i}": "To'lov №{i}", "Payments": "To'lovlar", "Payments start once a collection is full.": "To'lovlar yig'im to'lgach boshlanadi.", "Payments will appear here": "To'lovlar shu yerda paydo bo'ladi", "Pick a candidate, then confirm in MetaMask with “Added protection” off.": "Nomzodni tanlang va MetaMask'da «Added protection» o'chiq holda tasdiqlang.", "Pick an amount and press Give — the plate fills up here.": "Miqdorni tanlang va «Hissa qo'shish»ni bosing — rasm shu yerda to'ladi.", "Plov for 40 people": "40 kishilik osh", "Plov kazan": "Osh qozoni", "Point the phone camera at the code.": "Telefon kamerasini kodga qarating.", "Preview · one of six looks": "Namuna · oltita rasmdan biri", "Print / save as PDF": "Chop etish / PDF saqlash", "Propose": "Taklif qilish", "Propose a payment": "To'lov taklif qilish", "Propose {v}": "{v} taklif qilish", "Proposed by": "Taklif qildi", "Purpose": "Maqsad", "Put seal 2 &amp; pay": "2-muhrni bosib to'lash", "QR could not be drawn here.": "QR kodni chizib bo'lmadi.", "Raised": "Yig'ildi", "Ready: this picks the three leaders.": "Tayyor: bu uch yetakchini tanlaydi.", "Receipt": "Kvitansiya", "Recipient": "Oluvchi", "Recipient address": "Oluvchi manzili", "Refresh": "Yangilash", "Refund from #{i}": "№{i} dan qaytarish", "Refund my {v}": "Mening {v} ni qaytarish", "Resident": "Mahalladosh", "SEAL": "MUHR", "Scan to check this payment on Etherscan. Sepolia test network, contract {c} — test ETH, no real money.": "To'lovni Etherscan'da tekshirish uchun skanerlang. Sepolia test tarmog'i, kontrakt {c} — test ETH, haqiqiy pul emas.", "Scan to give from your phone": "Telefondan hissa qo'shish uchun skanerlang", "Scan with the phone camera": "Telefon kamerasi bilan skanerlang", "Seal 1 of 2": "2 dan 1-muhr", "Seal 1 · proposed": "1-muhr · taklif qildi", "Seal 2 for payment #{i}": "№{i} to'lovga 2-muhr", "Seal 2 · approved": "2-muhr · tasdiqladi", "Seal of {n}": "{n} muhri", "Seal one: a leader proposes. Seal two: a different leader approves, and the money goes out in the same transaction. A leader can never be paid.": "Birinchi muhr: yetakchi taklif qiladi. Ikkinchi muhr: boshqa yetakchi tasdiqlaydi va pul shu tranzaksiyada chiqadi. Yetakchiga hech qachon to'lanmaydi.", "Sepolia testnet": "Sepolia test tarmog'i", "Shovels": "Belkuraklar", "Show all": "Hammasini ko'rsatish", "Show all {n}": "Hammasini ko'rsatish ({n})", "Source code": "Manba kodi", "Source code ↗": "Manba kodi ↗", "Spent": "Sarflandi", "Switch MetaMask to Sepolia and press Connect again.": "MetaMask'ni Sepolia'ga o'tkazing va yana «Ulash»ni bosing.", "That is not an address: 0x and 40 hex characters.": "Bu manzil emas: 0x va 40 ta o'n oltilik belgi kerak.", "The address has a typo (wrong checksum) — copy it again.": "Manzilda xato bor (nazorat yig'indisi noto'g'ri) — qayta nusxalang.", "The contract": "Kontrakt", "The election is closed.": "Saylov yakunlangan.", "The empty address cannot be paid.": "Bo'sh manzilga to'lab bo'lmaydi.", "The first collection opens after the election — a leader picks one of these looks.": "Birinchi yig'im saylovdan keyin ochiladi — yetakchi shu rasmlardan birini tanlaydi.", "The first one can open after the election.": "Birinchisini saylovdan keyin ochish mumkin.", "The full list of transactions is always on Etherscan.": "Tranzaksiyalarning to'liq ro'yxati doim Etherscan'da.", "The recipient cannot be a leader. Another leader must approve.": "Oluvchi yetakchi bo'lishi mumkin emas. Boshqa yetakchi tasdiqlashi kerak.", "The street collects together. Two leaders sign every payment.": "Mahalla birga yig'adi. Har bir to'lovni ikki yetakchi imzolaydi.", "There is no open collection right now.": "Hozir ochiq yig'im yo'q.", "There is no open collection yet.": "Hali ochiq yig'im yo'q.", "This address is not a resident — only residents vote.": "Bu manzil mahalladosh emas — faqat mahalladoshlar ovoz beradi.", "This site on GitHub ↗": "Bu sayt GitHub'da ↗", "To": "Kimga", "Transaction": "Tranzaksiya", "Transactions": "Tranzaksiyalar", "Tree": "Daraxt", "Under the hood: each action now shows the contract call it sends.": "Ichki ko'rinish: har bir amal yuboradigan kontrakt chaqiruvi endi ko'rinadi.", "View only · not connected": "Faqat ko'rish · ulanmagan", "Visitor": "Mehmon", "Vote": "Ovoz berish", "Vote for {n}": "{n} uchun ovoz", "Voting ended on 13 Dec.": "Ovoz berish 13-dekabrda tugadi.", "Voting period is over": "Ovoz berish muddati tugadi", "Voting until 13 Dec, 23:59": "Ovoz berish 13-dekabr, 23:59 gacha", "Wait until the current collection is full or its 14 days are over.": "Joriy yig'im to'lguncha yoki 14 kuni tugaguncha kuting.", "Waiting for a leader to open one": "Yetakchi yig'im ochishini kutyapmiz", "Waiting for a leader to open the first one.": "Yetakchi birinchisini ochishini kutyapmiz.", "Water jug": "Ko'za", "What": "Nima", "What is it for": "Nima uchun", "Write the amount like 0.0005": "Miqdorni yozing, masalan 0.0005", "Write the amount like 0.001": "Miqdorni yozing, masalan 0.001", "Write the goal like 0.001": "Maqsadni yozing, masalan 0.001", "Write what the collection is for.": "Yig'im nima uchunligini yozing.", "You cancelled it in MetaMask.": "Siz buni MetaMask'da bekor qildingiz.", "You gave": "Siz berdingiz", "You have voted. Thank you!": "Ovoz berdingiz. Rahmat!", "Your street’s collections will appear here": "Mahallangiz yig'imlari shu yerda paydo bo'ladi", "Your vote": "Sizning ovozingiz", "by Andrey Sedelkov": "Andrey Sedelkov", "checking…": "tekshirilmoqda…", "collections": "yig'im", "confirm in MetaMask — keep “Added protection” off.": "MetaMask'da tasdiqlang — «Added protection»ni yoqmang.", "done": "tayyor", "example": "namuna", "expired": "muddati o'tdi", "failed": "xato", "full": "to'ldi", "full — ready to spend": "to'ldi — sarflash mumkin", "goal": "maqsad", "in the fund": "jamg'armada", "leader": "yetakchi", "left": "qoldi", "no full collection with money left": "puli qolgan to'lgan yig'im yo'q", "of": "/", "of {g}": "/ {g}", "open": "ochiq", "open · {n} left": "ochiq · {n} qoldi", "paid": "to'landi", "paid to {n}": "oluvchi: {n}", "payments": "to'lov", "payments made": "to'lov qilindi", "seal 1": "1-muhr", "seal 2": "2-muhr", "sent, waiting for the block…": "yuborildi, blok kutilmoqda…", "time is over, givers can refund": "vaqt tugadi, hissalarni qaytarish mumkin", "transaction": "tranzaksiya", "verified ✓": "tasdiqlangan ✓", "voted": "ovoz berdi", "votes": "ovoz", "waiting": "kutilmoqda", "waiting for a second leader": "ikkinchi yetakchi kutilmoqda", "you": "siz", "{a} of {b} voted · until {d}": "{b} kishidan {a} tasi ovoz berdi · {d} gacha", "{a} paid · {b} waiting for seal two": "{a} ta to'landi · {b} ta 2-muhrni kutmoqda", "{n} collection(s) so far": "hozircha {n} ta yig'im", "{n} transactions": "{n} ta tranzaksiya", "{n} — names could not be loaded": "{n} — ismlar yuklanmadi", "{w} called {m}": "{w} {m} ni chaqirdi", "{w} closed the election — the three leaders are elected": "{w} saylovni yakunladi — uch yetakchi saylandi", "{w} deployed the contract": "{w} kontraktni joyladi", "{w} for {n}": "{n} uchun {w}", "{w} gave to the open collection": "{w} ochiq yig'imga hissa qo'shdi", "{w} opened a collection: “{x}”": "{w} yig'im ochdi: «{x}»", "{w} proposed to pay {r} from #{i}: “{x}”": "{w} №{i} dan {r} ga to'lashni taklif qildi: «{x}»", "{w} put seal 2 on payment #{i} — the money was sent": "{w} №{i} to'lovga 2-muhrni bosdi — pul o'tkazildi", "{w} took their gift back from collection #{i}": "{w} №{i} yig'imdan hissasini qaytarib oldi", "{w} voted for {c}": "{w} {c} uchun ovoz berdi"}}, TRP = { en: { vote: ["vote", "votes"], day: ["day", "days"] }, ru: { vote: ["голос", "голоса", "голосов"], day: ["день", "дня", "дней"] }, uz: { vote: ["ovoz"], day: ["kun"] } };
+function plural(n, k) { const f = (TRP[LANG] || TRP.en)[k] || TRP.en[k]; let i = 0;
+  if (LANG === "ru") { const a = n % 10, b = n % 100; i = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2; } else if (LANG !== "uz") i = n === 1 ? 0 : 1;
+  return `${n} ${f[Math.min(i, f.length - 1)]}`; }
 /* theme switch: the viewer may set data-theme; a choice made here wins and is remembered in this browser */
 const THK = "hashar-theme", root = document.documentElement;
 let pref = null; try { pref = localStorage.getItem(THK); } catch (e) {}
 const curTheme = () => root.dataset.theme === "dark" || root.dataset.theme === "light" ? root.dataset.theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 const ICON = { dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
   light: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' };
-function themeLabel() { const next = curTheme() === "dark" ? "light" : "dark"; const b = $("theme"); b.innerHTML = ICON[next] + (next === "dark" ? " Dark" : " Light"); b.setAttribute("aria-label", "Switch to " + next + " theme"); }
+function themeLabel() { const next = curTheme() === "dark" ? "light" : "dark"; const b = $("theme"); b.innerHTML = ICON[next] + " " + tr(next === "dark" ? "Dark" : "Light"); b.setAttribute("aria-label", tr(next === "dark" ? "Dark" : "Light")); }
 if (pref === "dark" || pref === "light") root.dataset.theme = pref;
 themeLabel();
 $("theme").addEventListener("click", () => { pref = curTheme() === "dark" ? "light" : "dark"; root.dataset.theme = pref; try { localStorage.setItem(THK, pref); } catch (e) {} themeLabel(); });
@@ -279,9 +325,29 @@ const low = (a) => (a || "").toLowerCase(), short = (a) => a ? a.slice(0, 6) + "
 const name = (a) => NAMES[low(a)] || short(a), first = (a) => name(a).split(" ")[0];
 const num = (wei) => { const s = ethers.formatEther(wei); return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s; };
 const eth = (wei) => num(wei) + " ETH";
-const when = (sec) => new Date(Number(sec) * 1000).toLocaleString("en-GB", { timeZone: "Asia/Tashkent", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (sec) => new Date(Number(sec) * 1000).toLocaleString({ en: "en-GB", ru: "ru-RU", uz: "uz-Latn-UZ" }[LANG] || "en-GB", { timeZone: "Asia/Tashkent", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const AVC = ["#0d5d61", "#cf2f48", "#e9a23b", "#3b6fb6", "#7a4fa3", "#18805a", "#b5552b", "#2c8c8f"];
 let uid = 0;
+
+const ini = (a) => name(a).split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+const hashN = (x) => { let h = 7; for (const ch of low(x)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+const INK = [["#c0283f", "#ff7086"], ["#2a4ea6", "#86a8ff"], ["#6a3d9a", "#c79dff"]];
+function sealSVG(a, sz, cls) {
+  const li = S ? S.leaders.findIndex((x) => low(x) === low(a)) : -1, ink = INK[(li < 0 ? hashN(a) : li) % 3], u = ++uid, rot = (hashN(a) % 19) - 9;
+  const ring = `${name(a).toUpperCase()} · NAVBAHOR HASHAR · `, fs = Math.min(10.5, 250 / (ring.length * 0.8)).toFixed(2);
+  return `<svg class="sealsvg${cls ? " " + cls : ""}" width="${sz}" height="${sz}" viewBox="0 0 120 120" style="color:light-dark(${ink[0]},${ink[1]})" role="img" aria-label="${esc(tr("Seal of {n}", { n: name(a) }))}">
+  <defs><path id="sp${u}" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>
+  <g filter="url(#inkF)" transform="rotate(${rot} 60 60)"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="56.5" stroke-width="3.4"/><circle cx="60" cy="60" r="51.5" stroke-width="1.1"/><circle cx="60" cy="60" r="32" stroke-width="1.8"/></g>
+  <text fill="currentColor" font-family="Manrope,sans-serif" font-weight="800" font-size="${fs}" letter-spacing="${(fs * 0.14).toFixed(2)}"><textPath href="#sp${u}">${esc(ring)}</textPath></text>
+  <g fill="currentColor" opacity=".18"><rect x="45" y="45" width="30" height="30"/><rect x="45" y="45" width="30" height="30" transform="rotate(45 60 60)"/></g>
+  <text x="60" y="68.5" text-anchor="middle" fill="currentColor" font-family="Syne,sans-serif" font-weight="800" font-size="23">${esc(ini(a))}</text>
+  <text x="60" y="82" text-anchor="middle" fill="currentColor" font-family="Manrope,sans-serif" font-weight="800" font-size="6.2" letter-spacing="1.4">${esc(tr("LEADER"))}</text></g></svg>`;
+}
+const seal0 = (sz, n) => `<svg class="seal0" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><text x="60" y="58" text-anchor="middle" fill="currentColor" font-family="Syne,sans-serif" font-weight="800" font-size="13">${esc(tr("SEAL"))} ${n}</text><text x="60" y="74" text-anchor="middle" fill="currentColor" font-family="Manrope,sans-serif" font-weight="700" font-size="8.5">${esc(tr("waiting"))}</text></svg>`;
+function qrSVG(text, px, cls) { if (!window.qrcode) return ""; try { const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), m = 2; let d = "";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${k + m} ${r + m}h1v1h-1z`;
+  return `<svg class="qr${cls ? " " + cls : ""}" width="${px}" height="${px}" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0b1718"/></svg>`; } catch { return ""; } }
+const SITE = "https://andreysedelkov.github.io/hashar-fund/", GIVE_LINK = "https://metamask.app.link/dapp/andreysedelkov.github.io/hashar-fund/#give";
 
 /* ---------- the five ways a collection fills up (viewBox 460×400) ---------- */
 const VIS = {
@@ -350,10 +416,10 @@ style.textContent = `.lv{transform:translateY(var(--to))}.lv.rise{animation:rise
 .wave{animation:wave 4s linear infinite}@keyframes wave{to{transform:translateX(230px)}}`;
 document.head.appendChild(style);
 
-let provider = null, signer = null, me = null, c = null, S = null, busy = false; const seen = {}, seenR = {};
+let provider = null, signer = null, me = null, c = null, S = null, busy = false, rqInit = false; const seen = {}, seenR = {}, seenRq = {};
 function toast(html, err, keep) { const t = $("toast"); t.innerHTML = html; t.className = err ? "err" : ""; t.style.display = "block"; clearTimeout(toast.h); if (!keep) toast.h = setTimeout(() => { t.style.display = "none"; }, err ? 9000 : 6000); }
 function why(e) { const m = e?.reason || e?.info?.error?.message || e?.error?.message || e?.shortMessage || e?.message || String(e);
-  if (e?.code === "ACTION_REJECTED" || /user rejected|denied/i.test(m)) return "You cancelled it in MetaMask."; const r = m.match(/HasharFund: [^"\\)]+/); return r ? r[0] : m.slice(0, 180); }
+  if (e?.code === "ACTION_REJECTED" || /user rejected|denied/i.test(m)) return tr("You cancelled it in MetaMask."); const r = m.match(/HasharFund: [^"\\)]+/); return r ? r[0] : m.slice(0, 180); }
 
 let demoI = 0;
 // the plate plays the six looks in turn until there is a real collection to show
@@ -369,36 +435,36 @@ function swapPlate(html, key) { const b = $("plateBody");
   swapPlate.t = setTimeout(() => { b.innerHTML = html; countUp(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove("swap"))); }, 320); }
 const EX = { kazan: 65, shovels: 40, tree: 85, wall: 55, koza: 30, coins: 90 };
 function demo() { if (c && (!S || S.cols.length)) return; const k = VKEYS[demoI++ % VKEYS.length], ex = EX[k] ?? 60;
-  const note = !c ? "Connect MetaMask to see the live collection." : !S.closed ? "The first collection opens after the election — a leader picks one of these looks." : "No collection yet — a leader opens the first one and picks its look.";
+  const note = tr(!c ? "Connect MetaMask to see the live collection." : !S.closed ? "The first collection opens after the election — a leader picks one of these looks." : "No collection yet — a leader opens the first one and picks its look.");
   const q0 = Math.max(0, ex - 35);
-  swapPlate(VIS[k].fn(ex, q0, true) + `<div class="cap"><div><div class="sub">Preview · one of six looks</div><h3>${VIS[k].label}</h3></div><div class="amt"><span data-from="${q0}" data-to="${ex}">${q0}</span>% <small>example</small></div></div><div class="chips"><span class="sub">${note}</span></div>`, "demo-" + k); }
+  swapPlate(VIS[k].fn(ex, q0, true) + `<div class="cap"><div><div class="sub">${tr("Preview · one of six looks")}</div><h3>${tr(VIS[k].label)}</h3></div><div class="amt"><span data-from="${q0}" data-to="${ex}">${q0}</span>% <small>${tr("example")}</small></div></div><div class="chips"><span class="sub">${note}</span></div>`, "demo-" + k); }
 demo(); setInterval(demo, 3500);
 const steps = (a) => `<ol class="esteps">${a.map((t, i) => `<li><b class="n">${i + 1}</b><span>${t}</span></li>`).join("")}</ol>`;
 function emptyCols(st) {
   const art = [["kazan", 65], ["coins", 90], ["shovels", 40]].map(([k, p]) => `<div>${VIS[k].fn(p, p, false)}</div>`).join("");
-  return `<div class="empty"><div class="fan" aria-hidden="true">${art}</div><h3>Your street’s collections will appear here</h3>
-  <p>Each collection is one shared goal — plov for the wedding, shovels for the yard — drawn as it fills up.</p>
-  ${steps(["A leader opens it: what it is for, the goal in ETH, and one of six looks.", "Neighbours give up to 0.001 ETH each; the picture fills up live.", "Full — leaders can spend it with two seals. Not full in 14 days — everyone can take their gift back."])}
+  return `<div class="empty"><div class="fan" aria-hidden="true">${art}</div><h3>${tr("Your street’s collections will appear here")}</h3>
+  <p>${tr("Each collection is one shared goal — plov for the wedding, shovels for the yard — drawn as it fills up.")}</p>
+  ${steps(["A leader opens it: what it is for, the goal in ETH, and one of six looks.", "Neighbours give up to 0.001 ETH each; the picture fills up live.", "Full — leaders can spend it with two seals. Not full in 14 days — everyone can take their gift back."].map((x) => tr(x)))}
   ${st ? `<p class="estat">${st}</p>` : ""}</div>`; }
 function emptyRqs(st) {
   const sl = (on) => `<svg width="54" height="54" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${on ? "#cf2f48" : "none"}" stroke="${on ? "#cf2f48" : "#9fb2b0"}" stroke-width="2" stroke-dasharray="${on ? "0" : "4 4"}"/>${on ? '<circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M14 20l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' : ""}</svg>`;
   return `<div class="empty"><div class="sealart" aria-hidden="true">${sl(true)}<span class="ar">+</span>${sl(false)}<span class="ar">→</span>${VIS.coins.fn(100, 100, false).replace("<svg", '<svg width="64" height="56"')}</div>
-  <h3>Payments will appear here</h3>
-  <p>Money leaves the fund only with two seals from two different leaders — every payment is listed here with both names.</p>
-  ${steps(["A leader proposes: what it is for, who gets paid and how much (up to 0.001 ETH) from a full collection.", "A different leader approves — the money goes out in the same transaction.", "Leaders can never pay themselves; anyone can check each payment on Etherscan."])}
+  <h3>${tr("Payments will appear here")}</h3>
+  <p>${tr("Money leaves the fund only with two seals from two different leaders — every payment is listed here with both names.")}</p>
+  ${steps(["A leader proposes: what it is for, who gets paid and how much (up to 0.001 ETH) from a full collection.", "A different leader approves — the money goes out in the same transaction.", "Leaders can never pay themselves; anyone can check each payment on Etherscan."].map((x) => tr(x)))}
   ${st ? `<p class="estat">${st}</p>` : ""}</div>`; }
-$("cols").innerHTML = emptyCols("Connect MetaMask to load the collections."); $("rqs").innerHTML = emptyRqs("Connect MetaMask to load the payments.");
-$("picker").innerHTML = VKEYS.map((k, i) => `<input type="radio" name="vis" id="v-${k}" value="${k}"${i ? "" : " checked"}><label class="vis" for="v-${k}">${VIS[k].fn(EX[k] ?? 60, EX[k] ?? 60, false)}${VIS[k].label}</label>`).join("");
+const blankLists = () => { $("cols").innerHTML = emptyCols(tr("Connect MetaMask to load the collections.")); $("rqs").innerHTML = emptyRqs(tr("Connect MetaMask to load the payments.")); }; blankLists();
+const drawPicker = () => { const was = document.querySelector('input[name="vis"]:checked')?.value || "kazan"; $("picker").innerHTML = VKEYS.map((k) => `<input type="radio" name="vis" id="v-${k}" value="${k}"${k === was ? " checked" : ""}><label class="vis" for="v-${k}">${VIS[k].fn(EX[k] ?? 60, EX[k] ?? 60, false)}${tr(VIS[k].label)}</label>`).join(""); }; drawPicker();
 
 async function connect() {
-  if (!window.ethereum) { toast("MetaMask was not found. Open this page in Chrome with MetaMask.", true); return; }
+  if (!window.ethereum) { toast(tr("MetaMask was not found. Open this page in Chrome with MetaMask."), true); return; }
   try {
     await window.ethereum.request({ method: "eth_requestAccounts" });
     if ((await window.ethereum.request({ method: "eth_chainId" })) !== SEPOLIA) {
-      try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: SEPOLIA }] }); } catch { toast("Switch MetaMask to Sepolia and press Connect again.", true); return; } }
+      try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: SEPOLIA }] }); } catch { toast(tr("Switch MetaMask to Sepolia and press Connect again."), true); return; } }
     provider = new ethers.BrowserProvider(window.ethereum); signer = await provider.getSigner(); me = await signer.getAddress();
     c = new ethers.Contract(CONTRACT, ABI, signer);
-    $("connect").textContent = "Refresh"; $("connect").className = ""; $("disc").hidden = false;
+    $("connect").textContent = tr("Refresh"); $("connect").className = ""; $("disc").hidden = false;
     await load();
   } catch (e) { toast(why(e), true); }
 }
@@ -419,116 +485,152 @@ const pctOf = (k) => k.goal > 0n ? Math.min(100, Number(k.raised * 10000n / k.go
 
 function render() {
   const R = role(), m = low(me), isL = (a) => S.leaders.some((x) => low(x) === low(a));
-  $("who").innerHTML = !me ? "View only · not connected" : `<span class="mono">${esc(name(me))}</span>` + (R.org ? '<span class="pill o">Organiser</span>' : "") + (R.leader ? '<span class="pill l">Leader</span>' : "") + `<span class="pill">${R.resident ? "Resident" : "Visitor"}</span>`;
+  $("who").innerHTML = !me ? tr("View only · not connected") : `<span class="mono">${esc(name(me))}</span>` + (R.org ? `<span class="pill o">${tr("Organiser")}</span>` : "") + (R.leader ? `<span class="pill l">${tr("Leader")}</span>` : "") + `<span class="pill">${tr(R.resident ? "Resident" : "Visitor")}</span>`;
   const paid = S.rqs.filter((r) => r.paid).length, pend = S.rqs.length - paid;
-  $("nums").innerHTML = `<div><b>${esc(eth(S.bal))}</b>in the fund</div><div><b>${S.tv}/${S.res.length}</b>votes</div><div><b>${S.cols.length}</b>collections</div><div><b>${paid}</b>payments made</div>`;
+  $("nums").innerHTML = `<div><b>${esc(eth(S.bal))}</b>${tr("in the fund")}</div><div><b>${S.tv}/${S.res.length}</b>${tr("votes")}</div><div><b>${S.cols.length}</b>${tr("collections")}</div><div><b>${paid}</b>${tr("payments made")}</div>`;
   const last = S.cols[S.cols.length - 1], open = last && last.raised < last.goal && S.now <= Number(last.deadline);
   $("s1").className = "st " + (S.closed ? "done" : "now");
-  $("s1t").textContent = S.closed ? "Leaders: " + S.leaders.map(first).join(", ") : `${S.tv} of ${S.res.length} voted · until ${when(S.end)}`;
+  $("s1t").textContent = S.closed ? tr("Leaders: {l}", { l: S.leaders.map(first).join(", ") }) : tr("{a} of {b} voted · until {d}", { a: S.tv, b: S.res.length, d: when(S.end) });
   $("s2").className = "st " + (!S.closed ? "" : open || !S.cols.length ? "now" : "done");
-  $("s2t").textContent = !S.closed ? "Opens after the election" : open ? `${tagOf(last.what)[1]}: ${Math.round(pctOf(last))}%` : S.cols.length ? `${S.cols.length} collection(s) so far` : "Waiting for a leader to open one";
+  $("s2t").textContent = !S.closed ? tr("Opens after the election") : open ? `${tagOf(last.what)[1]}: ${Math.round(pctOf(last))}%` : S.cols.length ? tr("{n} collection(s) so far", { n: S.cols.length }) : tr("Waiting for a leader to open one");
   $("s3").className = "st " + (pend ? "now" : S.rqs.length ? "done" : "");
-  $("s3t").textContent = S.rqs.length ? `${paid} paid · ${pend} waiting for seal two` : "A leader proposes, another approves";
+  $("s3t").textContent = S.rqs.length ? tr("{a} paid · {b} waiting for seal two", { a: paid, b: pend }) : tr("A leader proposes, another approves");
 
   // hero plate
   if (last) { const id = S.cols.length - 1, [vk, title] = tagOf(last.what), p = pctOf(last), q = seen[id] ?? p; seen[id] = p;
     const full = last.raised >= last.goal, exp = !full && S.now > Number(last.deadline), days = Math.max(0, Math.ceil((Number(last.deadline) - S.now) / 86400));
     const chips = S.res.map((a, i) => [a, S.lastGifts[i]]).filter(([, g]) => g > 0n).map(([a, g]) => `<span class="chip${low(a) === m ? " me" : ""}">${esc(first(a))} +${esc(num(g))}</span>`).join("");
     const rNow = Number(ethers.formatEther(last.raised)), rWas = seenR[id] ?? rNow; seenR[id] = rNow;
-    swapPlate(VIS[vk].fn(p, q, true) + `<div class="cap"><div><div class="sub">Collection #${id} · ${full ? "full — ready to spend" : exp ? "time is over, givers can refund" : `open · ${days} day${days === 1 ? "" : "s"} left`}</div><h3>${esc(title)}</h3></div><div class="amt"><span data-from="${rWas}" data-to="${rNow}" data-dec="6">${esc(num(last.raised))}</span> <small>of ${esc(eth(last.goal))}</small></div></div><div class="chips">${chips || '<span class="sub">No gifts yet — be the first.</span>'}</div>`, "col-" + id);
+    swapPlate(VIS[vk].fn(p, q, true) + `<div class="cap"><div><div class="sub">${tr("Collection #{i}", { i: id })} · ${full ? tr("full — ready to spend") : exp ? tr("time is over, givers can refund") : tr("open · {n} left", { n: plural(days, "day") })}</div><h3>${esc(title)}</h3></div><div class="amt"><span data-from="${rWas}" data-to="${rNow}" data-dec="6">${esc(num(last.raised))}</span> <small>${tr("of {g}", { g: esc(eth(last.goal)) })}</small></div></div><div class="chips">${chips || `<span class="sub">${tr("No gifts yet — be the first.")}</span>`}</div>${!full && !exp && window.qrcode ? `<button class="plateqr" data-qr="1">${qrSVG(GIVE_LINK, 76)}<div><b>${tr("Scan to give from your phone")}</b><span>${tr("Opens in MetaMask · up to 0.001 ETH")}</span></div></button>` : ""}`, "col-" + id);
   } else if (!$("plateBody").querySelector(".cap .amt small")) demo();
 
   // election
   const mx = Math.max(1, ...S.vts.map(Number));
   $("people").innerHTML = S.res.map((a, i) => { const nm = name(a), ini = nm.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-    const tags = (isL(a) ? '<span class="tg l">leader</span>' : "") + (S.vtd[i] ? '<span class="tg vt">voted</span>' : "") + (low(a) === m ? '<span class="tg">you</span>' : "");
-    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}" data-pp="${esc(a)}" role="button" tabindex="0" aria-haspopup="dialog"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>vote${Number(S.vts[i]) === 1 ? "" : "s"}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div></div>`; }).join("");
+    const tags = (isL(a) ? `<span class="tg l">${tr("leader")}</span>` : "") + (S.vtd[i] ? `<span class="tg vt">${tr("voted")}</span>` : "") + (low(a) === m ? `<span class="tg">${tr("you")}</span>` : "");
+    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}" data-pp="${esc(a)}" role="button" tabindex="0" aria-haspopup="dialog"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>${plural(Number(S.vts[i]), "vote").replace(/^\d+\s*/, "")}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div></div>`; }).join("");
   $("cand").innerHTML = S.res.filter((a) => low(a) !== m).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("");
   $("voteBtn").disabled = !(R.resident && !R.voted && !S.closed && S.now <= S.end);
-  $("voteHint").textContent = S.closed ? "The election is closed." : !R.resident ? "This address is not a resident — only residents vote." : R.voted ? "You have voted. Thank you!" : S.now > S.end ? "Voting ended on 13 Dec." : "Pick a candidate, then confirm in MetaMask with “Added protection” off.";
+  $("voteHint").textContent = tr(S.closed ? "The election is closed." : !R.resident ? "This address is not a resident — only residents vote." : R.voted ? "You have voted. Thank you!" : S.now > S.end ? "Voting ended on 13 Dec." : "Pick a candidate, then confirm in MetaMask with “Added protection” off.");
   const canClose = R.org && !S.closed && (S.now > S.end || S.tv === S.res.length) && S.tv * 2 >= S.res.length;
   $("closeBtn").disabled = !canClose; $("closeBox").style.display = R.org || S.closed ? "" : "none";
-  $("closeHint").textContent = S.closed ? "Done — the leaders are elected." : canClose ? "Ready: this picks the three leaders." : `Needs: after 13 Dec or all ${S.res.length} voted (now ${S.tv}), and at least half voted.`;
+  $("closeHint").textContent = S.closed ? tr("Done — the leaders are elected.") : canClose ? tr("Ready: this picks the three leaders.") : tr("Needs: after 13 Dec or all {n} voted (now {v}), and at least half voted.", { n: S.res.length, v: S.tv });
   tick();
 
   // collections
   $("cols").innerHTML = S.cols.length ? S.cols.map((k, i) => { const [vk, title] = tagOf(k.what), full = k.raised >= k.goal, exp = !full && S.now > Number(k.deadline), p = pctOf(k);
-    return `<div class="cc">${VIS[vk].fn(p, p, false)}<span class="badge ${full ? "full" : exp ? "exp" : "open"}">${full ? "full" : exp ? "expired" : "open"}</span><h3>#${i} · ${esc(title)}</h3>
-    <div class="kv"><span>Raised <b>${esc(eth(k.raised))}</b> of <b>${esc(eth(k.goal))}</b></span><span>Spent <b>${esc(eth(k.spent))}</b></span><span>Left <b>${esc(eth(k.raised - k.spent))}</b></span><span>Ends <b>${when(k.deadline)}</b></span><span>By <b>${esc(first(k.openedBy))}</b></span>${S.myGiven[i] > 0n ? `<span>You gave <b>${esc(eth(S.myGiven[i]))}</b></span>` : ""}</div>
-    ${exp && S.myGiven[i] > 0n ? `<button data-refund="${i}">Refund my ${esc(eth(S.myGiven[i]))}</button>` : ""}</div>`; }).reverse().join("") : emptyCols(S.closed ? "Waiting for a leader to open the first one." : "The first one can open after the election.");
+    return `<div class="cc">${VIS[vk].fn(p, p, false)}<span class="badge ${full ? "full" : exp ? "exp" : "open"}">${tr(full ? "full" : exp ? "expired" : "open")}</span><h3>#${i} · ${esc(title)}</h3>
+    <div class="kv"><span>${tr("Raised")} <b>${esc(eth(k.raised))}</b> ${tr("of")} <b>${esc(eth(k.goal))}</b></span><span>${tr("Spent")} <b>${esc(eth(k.spent))}</b></span><span>${tr("Left")} <b>${esc(eth(k.raised - k.spent))}</b></span><span>${tr("Ends")} <b>${when(k.deadline)}</b></span><span>${tr("By")} <b>${esc(first(k.openedBy))}</b></span>${S.myGiven[i] > 0n ? `<span>${tr("You gave")} <b>${esc(eth(S.myGiven[i]))}</b></span>` : ""}</div>
+    ${exp && S.myGiven[i] > 0n ? `<button data-refund="${i}">${tr("Refund my {v}", { v: esc(eth(S.myGiven[i])) })}</button>` : ""}</div>`; }).reverse().join("") : emptyCols(tr(S.closed ? "Waiting for a leader to open the first one." : "The first one can open after the election."));
   $("giveBtn").disabled = !open;
-  $("giveHint").textContent = open ? `Goes to #${S.cols.length - 1} “${tagOf(last.what)[1]}”. Still needed: ${eth(last.goal - last.raised)}.` : !S.closed ? "Collections open after the election." : "There is no open collection right now.";
+  $("giveHint").textContent = open ? tr("Goes to #{i} “{w}”. Still needed: {v}.", { i: S.cols.length - 1, w: tagOf(last.what)[1], v: eth(last.goal - last.raised) }) : tr(!S.closed ? "Collections open after the election." : "There is no open collection right now.");
   const canOpen = R.leader && (!last || last.raised >= last.goal || S.now > Number(last.deadline));
   $("openBtn").disabled = !canOpen;
-  $("openHint").textContent = !R.leader ? "Only the three elected leaders can open a collection." : canOpen ? "Opens for 14 days. Pick any goal and how it fills up." : "Wait until the current collection is full or its 14 days are over.";
+  $("openHint").textContent = tr(!R.leader ? "Only the three elected leaders can open a collection." : canOpen ? "Opens for 14 days. Pick any goal and how it fills up." : "Wait until the current collection is full or its 14 days are over.");
 
-  // payments
-  const seal = (on, who, lbl) => `<div class="seal"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${on ? "#cf2f48" : "none"}" stroke="${on ? "#cf2f48" : "#9fb2b0"}" stroke-width="2" stroke-dasharray="${on ? "0" : "4 4"}"/>${on ? '<circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M14 20l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' : ""}</svg><div><small>${lbl}</small>${esc(who)}</div></div>`;
-  $("rqs").innerHTML = S.rqs.length ? S.rqs.map((r, i) => { const can = R.leader && !r.paid && low(r.proposer) !== m;
-    return `<div class="rq"><div><h3>#${i} · ${esc(r.what)}</h3><div class="kv"><span>From <b>#${r.collection} ${esc(tagOf(S.cols[Number(r.collection)]?.what || "")[1])}</b></span><span>To <b>${esc(name(r.to))}</b></span></div>
-    <div class="seals">${seal(true, name(r.proposer), "SEAL 1 · PROPOSED")}${seal(r.paid, r.paid ? name(r.approver) : "waiting for another leader", "SEAL 2 · APPROVED")}</div></div>
-    <div><div class="big">${esc(eth(r.amount))}</div><div style="text-align:right;margin-top:8px">${r.paid ? '<span class="badge full">paid</span>' : can ? `<button class="go" data-approve="${i}">Approve &amp; pay</button>` : '<span class="badge open">waiting</span>'}</div></div></div>`; }).reverse().join("") : emptyRqs(S.cols.length ? "No payments yet — a leader proposes the first one from a full collection." : "Payments start once a collection is full.");
+  // payments: seal 1 (proposer) → seal 2 (approver) → APPROVED; a seal is stamped with a thud when it appears while the page is open
+  const anim1 = (i) => rqInit && !(i in seenRq), anim2 = (i, r) => rqInit && seenRq[i] === false && r.paid;
+  $("rqs").innerHTML = S.rqs.length ? S.rqs.map((r, i) => { const can = R.leader && !r.paid && low(r.proposer) !== m, a1 = anim1(i), a2 = anim2(i, r);
+    const col = S.cols[Number(r.collection)];
+    return `<div class="rq${a1 || a2 ? " thud" : ""}"><div><div class="rq-id">${esc(tr("Payment #{i}", { i }))}</div><h3>${esc(r.what)}</h3><div class="kv" style="margin-top:4px"><span>${tr("From")} <b>#${r.collection} ${esc(tagOf(col?.what || "")[1])}</b></span><span>${tr("To")} <b>${esc(name(r.to))}</b></span></div>
+    <div class="seals2"><figure>${sealSVG(r.proposer, 100, a1 ? "stamp" : "")}<figcaption><small>${tr("Seal 1 · proposed")}</small>${esc(name(r.proposer))}</figcaption></figure>
+    <figure>${r.paid ? sealSVG(r.approver, 100, a2 ? "stamp" : "") : seal0(100, 2)}<figcaption><small>${tr("Seal 2 · approved")}</small>${r.paid ? esc(name(r.approver)) : `<span style="color:var(--mut);font-weight:600">${tr("waiting for a second leader")}</span>`}</figcaption></figure></div>
+    <code class="hx">${r.paid ? `approve(${i}) → ${esc(short(r.to))} received ${esc(eth(r.amount))}` : `requests(${i}): proposer = ${esc(short(r.proposer))}, approver = 0x0 · next: approve(${i})`}</code></div>
+    <div class="rq-side"><div class="big">${esc(eth(r.amount))}</div>${r.paid ? `<div class="okstamp${a2 ? " stamp" : ""}"><b>${tr("Approved")}</b><small>${tr("2 of 2 seals · paid")}</small></div><button data-receipt="${i}">${tr("Receipt")}</button>`
+      : `<div class="prog"><div class="bars"><i class="on"></i><i></i></div><span>${tr("Seal 1 of 2")}</span></div>${can ? `<button class="go" data-approve="${i}">${tr("Put seal 2 &amp; pay")}</button>` : ""}`}</div></div>`; }).reverse().join("")
+    : emptyRqs(S.cols.length ? tr("No payments yet — a leader proposes the first one from a full collection.") : tr("Payments start once a collection is full."));
+  S.rqs.forEach((r, i) => { seenRq[i] = r.paid; }); rqInit = true;
   const fc = S.cols.map((k, i) => [k, i]).filter(([k]) => k.raised >= k.goal && k.raised > k.spent);
-  $("pCol").innerHTML = fc.length ? fc.map(([k, i]) => `<option value="${i}">#${i} · ${esc(tagOf(k.what)[1])} · left ${esc(eth(k.raised - k.spent))}</option>`).join("") : '<option value="">no full collection with money left</option>';
+  $("pCol").innerHTML = fc.length ? fc.map(([k, i]) => `<option value="${i}">#${i} · ${esc(tagOf(k.what)[1])} · ${tr("left")} ${esc(eth(k.raised - k.spent))}</option>`).join("") : `<option value="">${tr("no full collection with money left")}</option>`;
   const keep = $("pTo").value;
-  $("pTo").innerHTML = S.res.filter((a) => !isL(a)).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("") + '<option value="other">Other address…</option>';
+  $("pTo").innerHTML = S.res.filter((a) => !isL(a)).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("") + `<option value="other">${tr("Other address…")}</option>`;
   if ([...$("pTo").options].some((o) => o.value === keep)) $("pTo").value = keep;
   $("pToOther").hidden = $("pTo").value !== "other";
   $("propBtn").disabled = !(R.leader && fc.length);
-  $("propHint").textContent = !R.leader ? "Only the three elected leaders can propose." : fc.length ? "The recipient cannot be a leader. Another leader must approve." : "Needs a full collection with money left.";
+  $("propHint").textContent = tr(!R.leader ? "Only the three elected leaders can propose." : fc.length ? "The recipient cannot be a leader. Another leader must approve." : "Needs a full collection with money left.");
   if (!me) { ["voteBtn", "closeBtn", "giveBtn", "openBtn", "propBtn"].forEach((id) => { $(id).disabled = true; });
-    $("voteHint").textContent = S.closed ? "The election is closed." : "Connect MetaMask with a resident address to vote.";
-    if (open) $("giveHint").textContent += " Connect MetaMask to give."; $("openHint").textContent = "Leaders connect MetaMask to open a collection."; $("propHint").textContent = "Leaders connect MetaMask to propose a payment."; }
+    $("voteHint").textContent = tr(S.closed ? "The election is closed." : "Connect MetaMask with a resident address to vote.");
+    if (open) $("giveHint").textContent += " " + tr("Connect MetaMask to give."); $("openHint").textContent = tr("Leaders connect MetaMask to open a collection."); $("propHint").textContent = tr("Leaders connect MetaMask to propose a payment."); }
 }
 function tick() { if (!S) return; const l = S.end - Math.floor(Date.now() / 1000);
-  $("countdown").textContent = S.closed ? "Election closed" : l > 0 ? `Closes in ${Math.floor(l / 86400)}d ${Math.floor(l % 86400 / 3600)}h ${Math.floor(l % 3600 / 60)}m` : "Voting period is over"; }
+  $("countdown").textContent = S.closed ? tr("Election closed") : l > 0 ? tr("Closes in {d}d {h}h {m}m", { d: Math.floor(l / 86400), h: Math.floor(l % 86400 / 3600), m: Math.floor(l % 3600 / 60) }) : tr("Voting period is over"); }
 
 // The contract caps one gift and one payment at 0.001 ETH (MAX_GIFT, MAX_PAYMENT): clamp the inputs and say why
 function capInput(id, label) {
   const el = $(id); let warned = 0;
   const fix = () => { const v = Number(el.value); if (el.value !== "" && v > 0.001) { el.value = "0.001";
       el.classList.add("capped"); setTimeout(() => el.classList.remove("capped"), 900);
-      if (Date.now() - warned > 2500) { warned = Date.now(); toast(`Changed to 0.001 ETH — the contract allows at most 0.001 ETH per ${label}.`); } } };
+      if (Date.now() - warned > 2500) { warned = Date.now(); toast(tr(label === "gift" ? "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per gift." : "Changed to 0.001 ETH — the contract allows at most 0.001 ETH per payment.")); } } };
   el.addEventListener("input", fix); el.addEventListener("change", fix);
 }
 capInput("amt", "gift"); capInput("pAmt", "payment");
-const INIT = {}; ["people", "cols", "rqs", "plateBody", "nums", "s1t", "s2t", "s3t", "voteHint", "closeHint", "giveHint", "openHint", "propHint"].forEach((id) => { INIT[id] = $(id).innerHTML; });
-function reset(msg) { provider = signer = me = c = S = null; plateKey = null; Object.entries(INIT).forEach(([id, h]) => { $(id).innerHTML = h; });
+const SK = new Map(); document.querySelectorAll("[data-i]").forEach((el) => SK.set(el, el.innerHTML.trim())); document.querySelectorAll("[data-ip]").forEach((el) => SK.set(el, el.getAttribute("placeholder")));
+function applyStatic() { document.documentElement.lang = LANG === "uz" ? "uz" : LANG; SK.forEach((k, el) => { if (el.hasAttribute("data-ip")) el.setAttribute("placeholder", tr(k)); else el.innerHTML = tr(k); }); $("hoodL").textContent = tr("Code"); }
+const blankNums = () => { $("nums").innerHTML = `<div><b>—</b>${tr("in the fund")}</div><div><b>—</b>${tr("votes")}</div><div><b>—</b>${tr("collections")}</div><div><b>—</b>${tr("payments")}</div>`; };
+function setLang(l) { LANG = l; try { localStorage.setItem("hashar-lang", l); } catch {} $("lang").value = l; applyStatic(); themeLabel(); drawPicker();
+  if (S) render(); else { blankLists(); blankNums(); } $("connect").textContent = tr(me ? "Refresh" : "Connect MetaMask"); if (!me && !S) $("who").textContent = tr("Not connected");
+  plateKey = null; if (!S || !S.cols.length) demo(); if (ACT.length) renderAct(); else if (actOK) renderAct(); fillDlg(); tick(); }
+$("lang").addEventListener("change", () => setLang($("lang").value));
+const INIT = {}; ["people", "plateBody", "s1t", "s2t", "s3t", "voteHint", "closeHint", "giveHint", "openHint", "propHint"].forEach((id) => { INIT[id] = $(id).innerHTML; });
+function reset(msg) { provider = signer = me = c = S = null; plateKey = null; Object.entries(INIT).forEach(([id, h]) => { $(id).innerHTML = h; }); applyStatic(); blankLists(); blankNums(); demo();
   ["s1", "s2", "s3"].forEach((id) => { $(id).className = "st"; }); ["voteBtn", "closeBtn", "giveBtn", "openBtn", "propBtn"].forEach((id) => { $(id).disabled = true; });
   ["cand", "pCol", "pTo"].forEach((id) => { $(id).innerHTML = ""; }); $("pToOther").hidden = true; $("pToAddr").value = ""; $("countdown").textContent = ""; $("closeBox").style.display = "";
-  $("who").textContent = "Not connected"; $("connect").textContent = "Connect MetaMask"; $("connect").className = "go"; $("disc").hidden = true; if (msg) toast(msg); readOnly(); }
+  $("who").textContent = tr("Not connected"); $("connect").textContent = tr("Connect MetaMask"); $("connect").className = "go"; $("disc").hidden = true; if (msg) toast(msg); readOnly(); }
 async function disconnect() { try { await window.ethereum.request({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] }); }
-  catch { reset("Disconnected here. To remove the site fully: MetaMask → Connected sites."); return; } reset("Account disconnected."); }
+  catch { reset(tr("Disconnected here. To remove the site fully: MetaMask → Connected sites.")); return; } reset(tr("Account disconnected.")); }
 
 async function send(label, pre, run) {
   if (busy) return; busy = true;
-  try { toast(`${esc(label)}: checking…`, false, true); await pre();
-    toast(`${esc(label)}: confirm in MetaMask — keep “Added protection” off.`, false, true);
-    const tx = await run(); toast(`${esc(label)}: sent, waiting for the block… <a href="${SCAN}/tx/${tx.hash}">Etherscan</a>`, false, true);
-    const rc = await tx.wait(); setTimeout(activity, 6000); setTimeout(activity, 20000); toast(rc.status === 1 ? `${esc(label)}: done ✓ <a href="${SCAN}/tx/${tx.hash}">transaction</a>` : `${esc(label)} failed. <a href="${SCAN}/tx/${tx.hash}">transaction</a>`, rc.status !== 1);
+  try { toast(`${esc(label)}: ${tr("checking…")}`, false, true); await pre();
+    toast(`${esc(label)}: ${tr("confirm in MetaMask — keep “Added protection” off.")}`, false, true);
+    const tx = await run(); toast(`${esc(label)}: ${tr("sent, waiting for the block…")} <a href="${SCAN}/tx/${tx.hash}">Etherscan</a>`, false, true);
+    const rc = await tx.wait(); setTimeout(activity, 6000); setTimeout(activity, 20000); const hd = hood ? `<br><code style="font-size:12px;opacity:.85">gas used ${Number(rc.gasUsed).toLocaleString("en")} · block ${Number(rc.blockNumber).toLocaleString("en")} · ${short(tx.hash)}</code>` : "";
+    toast(rc.status === 1 ? `${esc(label)}: ${tr("done")} ✓ <a href="${SCAN}/tx/${tx.hash}">${tr("transaction")}</a>${hd}` : `${esc(label)} ${tr("failed")}. <a href="${SCAN}/tx/${tx.hash}">${tr("transaction")}</a>${hd}`, rc.status !== 1);
     await load(); } catch (e) { toast(`${esc(label)}: ${esc(why(e))}`, true); } finally { busy = false; } }
 const wei = (v) => ethers.parseEther(String(v || "0"));
 
 $("connect").addEventListener("click", () => me ? load().catch((e) => toast(why(e), true)) : connect());
 $("disc").addEventListener("click", disconnect);
-$("voteBtn").addEventListener("click", () => { const a = $("cand").value; send("Vote for " + first(a), () => c.vote.staticCall(a), () => c.vote(a)); });
-$("closeBtn").addEventListener("click", () => send("Close election", () => c.closeElection.staticCall(), () => c.closeElection()));
+$("voteBtn").addEventListener("click", () => { const a = $("cand").value; send(tr("Vote for {n}", { n: first(a) }), () => c.vote.staticCall(a), () => c.vote(a)); });
+$("closeBtn").addEventListener("click", () => send(tr("Close election"), () => c.closeElection.staticCall(), () => c.closeElection()));
 $("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) $("amt").value = b.dataset.q; });
-$("giveBtn").addEventListener("click", () => { let v; try { v = wei($("amt").value); } catch { toast("Write the amount like 0.0005", true); return; }
-  if (v <= 0n || v > wei("0.001")) { toast("A gift is more than 0 and at most 0.001 ETH.", true); return; } send("Give " + eth(v), () => c.give.staticCall({ value: v }), () => c.give({ value: v })); });
+$("giveBtn").addEventListener("click", () => { let v; try { v = wei($("amt").value); } catch { toast(tr("Write the amount like 0.0005"), true); return; }
+  if (v <= 0n || v > wei("0.001")) { toast(tr("A gift is more than 0 and at most 0.001 ETH."), true); return; } send(tr("Give {v}", { v: eth(v) }), () => c.give.staticCall({ value: v }), () => c.give({ value: v })); });
 $("openBtn").addEventListener("click", () => { const t = $("cWhat").value.trim(), vk = document.querySelector('input[name="vis"]:checked')?.value || "kazan"; let g;
-  try { g = wei($("cGoal").value); } catch { toast("Write the goal like 0.001", true); return; } if (!t) { toast("Write what the collection is for.", true); return; }
-  const w = `[${vk}] ${t}`; send("Open collection", () => c.openCollection.staticCall(w, g), () => c.openCollection(w, g)); });
+  try { g = wei($("cGoal").value); } catch { toast(tr("Write the goal like 0.001"), true); return; } if (!t) { toast(tr("Write what the collection is for."), true); return; }
+  const w = `[${vk}] ${t}`; send(tr("Open collection"), () => c.openCollection.staticCall(w, g), () => c.openCollection(w, g)); });
 $("pTo").addEventListener("change", () => { $("pToOther").hidden = $("pTo").value !== "other"; if (!$("pToOther").hidden) $("pToAddr").focus(); });
 $("propBtn").addEventListener("click", () => { const col = $("pCol").value, w = $("pWhat").value.trim(); let to = $("pTo").value, v;
-  if (to === "other") { const raw = $("pToAddr").value.trim(); if (!/^0x[0-9a-fA-F]{40}$/.test(raw)) { toast("That is not an address: 0x and 40 hex characters.", true); return; }
-    try { to = ethers.getAddress(raw); } catch { toast("The address has a typo (wrong checksum) — copy it again.", true); return; }
-    if (to === ZERO) { toast("The empty address cannot be paid.", true); return; } if (S.leaders.some((x) => low(x) === low(to))) { toast("A leader cannot be paid (rule 5).", true); return; } }
-  try { v = wei($("pAmt").value); } catch { toast("Write the amount like 0.001", true); return; } if (col === "" || !w) { toast("Choose a collection and write what it pays for.", true); return; }
-  send("Propose " + eth(v), () => c.propose.staticCall(col, w, to, v), () => c.propose(col, w, to, v)); });
+  if (to === "other") { const raw = $("pToAddr").value.trim(); if (!/^0x[0-9a-fA-F]{40}$/.test(raw)) { toast(tr("That is not an address: 0x and 40 hex characters."), true); return; }
+    try { to = ethers.getAddress(raw); } catch { toast(tr("The address has a typo (wrong checksum) — copy it again."), true); return; }
+    if (to === ZERO) { toast(tr("The empty address cannot be paid."), true); return; } if (S.leaders.some((x) => low(x) === low(to))) { toast(tr("A leader cannot be paid (rule 5)."), true); return; } }
+  try { v = wei($("pAmt").value); } catch { toast(tr("Write the amount like 0.001"), true); return; } if (col === "" || !w) { toast(tr("Choose a collection and write what it pays for."), true); return; }
+  send(tr("Propose {v}", { v: eth(v) }), () => c.propose.staticCall(col, w, to, v), () => c.propose(col, w, to, v)); });
 document.addEventListener("click", (e) => { const a = e.target.closest("[data-approve]"), r = e.target.closest("[data-refund]");
-  if (a) { const id = a.dataset.approve; send("Approve #" + id, () => c.approve.staticCall(id), () => c.approve(id)); }
-  if (r) { const id = r.dataset.refund; send("Refund from #" + id, () => c.refund.staticCall(id), () => c.refund(id)); } });
+  if (a) { const id = a.dataset.approve; send(tr("Seal 2 for payment #{i}", { i: id }), () => c.approve.staticCall(id), () => c.approve(id)); }
+  if (r) { const id = r.dataset.refund; send(tr("Refund from #{i}", { i: id }), () => c.refund.staticCall(id), () => c.refund(id)); } });
+function proposeTx(i) { const ps = ACT.filter((x) => x.method === "propose" && okTx(x)).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp)); return ps[i]; }
+function approveTx(i) { return ACT.find((x) => x.method === "approve" && okTx(x) && String(x.decoded_input?.parameters?.[0]?.value) === String(i)); }
+function openReceipt(i) { if (!S || !S.rqs[i]) return; const r = S.rqs[i], col = S.cols[Number(r.collection)], ax = approveTx(i), dt = ax ? when(Date.parse(ax.timestamp) / 1000) : "—";
+  const link = ax ? `${SCAN}/tx/${ax.hash}` : `${SCAN}/address/${CONTRACT}`;
+  $("rcBody").innerHTML = `<div class="rc-top"><div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="7" width="16" height="16" fill="#e9a23b"/><rect x="7" y="7" width="16" height="16" fill="#e9a23b" transform="rotate(45 15 15)"/><circle cx="15" cy="15" r="4" fill="#cf2f48"/></svg>Navbahor Hashar</div><div class="rc-no">${tr("Receipt")} № ${i}<br>${esc(dt)}</div></div>
+    <div class="rc-amt">${esc(eth(r.amount))}</div><div class="rc-to">${tr("paid to {n}", { n: esc(name(r.to)) })}</div>
+    <dl><dt>${tr("Purpose")}</dt><dd>${esc(r.what)}</dd><dt>${tr("From collection")}</dt><dd>#${r.collection} ${esc(tagOf(col?.what || "")[1])}</dd><dt>${tr("Recipient address")}</dt><dd class="mono" style="font-size:12px">${esc(r.to)}</dd>
+    <dt>${tr("Proposed by")}</dt><dd>${esc(name(r.proposer))}</dd><dt>${tr("Approved by")}</dt><dd>${esc(name(r.approver))}</dd><dt>${tr("Transaction")}</dt><dd>${ax ? `<a href="${link}" target="_blank" rel="noopener" class="mono" style="font-size:12px">${esc(short(ax.hash))} ↗</a>` : "—"}</dd></dl>
+    <div class="rc-seals"><figure>${sealSVG(r.proposer, 104)}<small>${tr("Seal 1 · proposed")}</small>${esc(first(r.proposer))}</figure><div class="okstamp"><b>${tr("Approved")}</b><small>${tr("2 of 2 seals · paid")}</small></div><figure>${sealSVG(r.approver, 104)}<small>${tr("Seal 2 · approved")}</small>${esc(first(r.approver))}</figure></div>
+    <div class="rc-foot">${qrSVG(link, 74)}<div>${tr("Scan to check this payment on Etherscan. Sepolia test network, contract {c} — test ETH, no real money.", { c: short(CONTRACT) })}</div></div>`;
+  $("rcDlg").showModal(); }
+$("rcPrint").addEventListener("click", () => window.print()); $("rcClose").addEventListener("click", () => $("rcDlg").close());
+$("rcDlg").addEventListener("click", (e) => { if (e.target === $("rcDlg")) $("rcDlg").close(); });
+function openQR() { $("qrBody").innerHTML = `${qrSVG(GIVE_LINK, 300) || `<p>${tr("QR could not be drawn here.")}</p>`}<ol><li>${tr("Point the phone camera at the code.")}</li><li>${tr("It opens this site inside the MetaMask app.")}</li><li>${tr("Pick an amount and press Give — the plate fills up here.")}</li></ol><div class="mono">${esc(SITE)}</div>`; $("qrDlg").showModal(); }
+$("qrX").addEventListener("click", () => $("qrDlg").close()); $("qrDlg").addEventListener("click", (e) => { if (e.target === $("qrDlg")) $("qrDlg").close(); });
+$("qrBtn").addEventListener("click", openQR);
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-receipt]"); if (b) openReceipt(Number(b.dataset.receipt)); if (e.target.closest("[data-qr]")) openQR(); });
+if (location.hash === "#give") setTimeout(() => { $("amt").closest(".panel").scrollIntoView({ behavior: "smooth", block: "center" }); }, 1200);
+/* under the hood: show the contract call behind every action */
+const HK = "hashar-hood"; let hood = false; try { hood = localStorage.getItem(HK) === "1"; } catch {}
+function setHood(on) { hood = on; root.classList.toggle("hood", on); $("hood").setAttribute("aria-pressed", on); try { localStorage.setItem(HK, on ? "1" : "0"); } catch {} if (ACT.length) renderAct(); }
+$("hood").addEventListener("click", () => { setHood(!hood); toast(hood ? tr("Under the hood: each action now shows the contract call it sends.") : tr("Code view off.")); });
 const RPCS = ["https://ethereum-sepolia-rpc.publicnode.com", "https://sepolia.drpc.org", "https://1rpc.io/sepolia"];
 async function readOnly() {
   if (me) return;
@@ -547,9 +649,9 @@ function fillDlg() {
   if (!dlgFor || !S) return; const a = dlgFor, i = S.res.findIndex((x) => low(x) === low(a)), n = i >= 0 ? Number(S.vts[i]) : 0, nm = first(a);
   $("dlgHead").innerHTML = `${avOf(a)}<div><h3>${esc(name(a))}</h3><a class="a mono" style="color:var(--mut);text-decoration:none" href="${SCAN}/address/${esc(a)}" target="_blank" rel="noopener">${esc(short(a))} ↗</a></div><button class="dlg-x" id="dlgX" aria-label="Close">×</button>`;
   const vs = votersOf(a), more = n - vs.length;
-  let body = `<div class="dlg-n"><b>${n}</b><span>vote${n === 1 ? "" : "s"} for ${esc(nm)}</span></div>`;
-  if (!n) body += `<div class="dlg-e"><b>No votes yet</b>Nobody has voted for ${esc(nm)} so far.</div>`;
-  else body += `<div class="vl">${vs.map((t) => `<a href="${SCAN}/tx/${esc(t.hash)}" target="_blank" rel="noopener">${avOf(t.from?.hash)}<div><div class="nm">${esc(name(t.from?.hash))}</div><small>${esc(when(Date.parse(t.timestamp) / 1000))}</small></div><span class="go">tx ↗</span></a>`).join("")}${more > 0 ? `<div class="row"><div></div><div class="nm" style="font-weight:600;color:var(--mut)">${actOK ? `+${more} more — still being indexed` : `${more} vote${more === 1 ? "" : "s"} — names could not be loaded`}</div><a class="go" style="border:0;padding:0;background:none" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Etherscan ↗</a></div>` : ""}</div>`;
+  let body = `<div class="dlg-n"><b>${n}</b><span>${esc(tr("{w} for {n}", { w: plural(n, "vote").replace(/^\d+\s*/, ""), n: nm }))}</span></div>`;
+  if (!n) body += `<div class="dlg-e"><b>${tr("No votes yet")}</b>${esc(tr("Nobody has voted for {n} so far.", { n: nm }))}</div>`;
+  else body += `<div class="vl">${vs.map((t) => `<a href="${SCAN}/tx/${esc(t.hash)}" target="_blank" rel="noopener">${avOf(t.from?.hash)}<div><div class="nm">${esc(name(t.from?.hash))}</div><small>${esc(when(Date.parse(t.timestamp) / 1000))}</small></div><span class="go">tx ↗</span></a>`).join("")}${more > 0 ? `<div class="row"><div></div><div class="nm" style="font-weight:600;color:var(--mut)">${actOK ? tr("+{n} more — still being indexed", { n: more }) : tr("{n} — names could not be loaded", { n: plural(more, "vote") })}</div><a class="go" style="border:0;padding:0;background:none" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Etherscan ↗</a></div>` : ""}</div>`;
   $("dlgBody").innerHTML = body; $("dlgX").onclick = () => $("pvDlg").close();
 }
 function openDlg(a) { dlgFor = a; fillDlg(); const d = $("pvDlg"); if (!d.open) d.showModal(); }
@@ -565,7 +667,7 @@ async function activity() {
     if (dep && !rows.some((t) => low(t.hash) === low(DEPLOY_TX))) rows.push({ ...dep, method: "__deploy" });
     ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); actOK = true; renderAct(list.next_page_params); fillDlg();
   } catch {
-    if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>History could not be loaded here</h3><p>The full list of transactions is always on Etherscan.</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Open on Etherscan ↗</a></div>`;
+    if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>${tr("History could not be loaded here")}</h3><p>${tr("The full list of transactions is always on Etherscan.")}</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">${tr("Open on Etherscan ↗")}</a></div>`;
   }
 }
 const IC = { vote: ["✓", "#0d5d61"], closeElection: ["★", "#e9a23b"], openCollection: ["◯", "#e9a23b"], give: ["+", "#cf2f48"], refund: ["↩", "#7a5aa6"], propose: ["①", "#3f6fb5"], approve: ["②", "#cf2f48"], __deploy: ["◆", "#2f8f6a"] };
@@ -573,35 +675,37 @@ function actRow(t) {
   const P = (t.decoded_input?.parameters || []).map((x) => x.value), from = t.from?.hash || "", ok = t.status ? t.status === "ok" : t.result === "success";
   const m = t.method === "__deploy" ? "__deploy" : (t.method || (t.decoded_input?.method_call || "").split("(")[0] || "call"), who = `<b>${esc(name(from))}</b>`;
   const v = (() => { try { return BigInt(t.value || "0"); } catch { return 0n; } })(), amt = (x) => { try { return eth(BigInt(x)); } catch { return ""; } };
-  let text = `${who} called ${esc(m)}`, right = "";
-  if (m === "__deploy") text = `${who} deployed the contract`;
-  else if (m === "vote") text = `${who} voted for <b>${esc(name(P[0]))}</b>`;
-  else if (m === "closeElection") text = `${who} closed the election — the three leaders are elected`;
-  else if (m === "openCollection") { text = `${who} opened a collection: “${esc(tagOf(P[0] || "")[1])}”`; right = `${esc(amt(P[1]))}<small>goal</small>`; }
-  else if (m === "give") { text = `${who} gave to the open collection`; right = `+${esc(eth(v))}`; }
-  else if (m === "refund") text = `${who} took their gift back from collection #${esc(P[0] ?? "?")}`;
-  else if (m === "propose") { text = `${who} proposed to pay <b>${esc(name(P[2]))}</b> from #${esc(P[0] ?? "?")}: “${esc(P[1] || "")}”`; right = `${esc(amt(P[3]))}<small>seal 1</small>`; }
-  else if (m === "approve") { text = `${who} approved payment #${esc(P[0] ?? "?")} — the money was sent`; right = `<small>seal 2</small>paid`; }
-  if (!ok) right = "failed";
+  let text = tr("{w} called {m}", { w: who, m: esc(m) }), right = "";
+  if (m === "__deploy") text = tr("{w} deployed the contract", { w: who });
+  else if (m === "vote") text = tr("{w} voted for {c}", { w: who, c: `<b>${esc(name(P[0]))}</b>` });
+  else if (m === "closeElection") text = tr("{w} closed the election — the three leaders are elected", { w: who });
+  else if (m === "openCollection") { text = tr("{w} opened a collection: “{x}”", { w: who, x: esc(tagOf(P[0] || "")[1]) }); right = `${esc(amt(P[1]))}<small>${tr("goal")}</small>`; }
+  else if (m === "give") { text = tr("{w} gave to the open collection", { w: who }); right = `+${esc(eth(v))}`; }
+  else if (m === "refund") text = tr("{w} took their gift back from collection #{i}", { w: who, i: esc(P[0] ?? "?") });
+  else if (m === "propose") { text = tr("{w} proposed to pay {r} from #{i}: “{x}”", { w: who, r: `<b>${esc(name(P[2]))}</b>`, i: esc(P[0] ?? "?"), x: esc(P[1] || "") }); right = `${esc(amt(P[3]))}<small>${tr("seal 1")}</small>`; }
+  else if (m === "approve") { text = tr("{w} put seal 2 on payment #{i} — the money was sent", { w: who, i: esc(P[0] ?? "?") }); right = `<small>${tr("seal 2")}</small>${tr("paid")}`; }
+  if (!ok) right = tr("failed");
   const [g, col] = IC[m] || ["•", "#6b7f7d"], ts = Date.parse(t.timestamp);
   return `<a class="act${ok ? "" : " bad"}" href="${SCAN}/tx/${esc(t.hash)}" target="_blank" rel="noopener"><div class="ic" style="background:${col}">${g}</div>
-    <div><div class="t">${text}</div><div class="m">${isNaN(ts) ? "" : esc(when(ts / 1000)) + " · "}<span class="mono">${esc(short(t.hash))}</span> ↗</div></div><div class="r">${right}</div></a>`;
+    <div><div class="t">${text}</div><div class="m">${isNaN(ts) ? "" : esc(when(ts / 1000)) + " · "}<span class="mono">${esc(short(t.hash))}</span> ↗</div>${hood ? `<code class="hx">${esc(m === "__deploy" ? "constructor(\"Navbahor\", residents[8])" : `${m}(${P.map((x) => /^0x[0-9a-fA-F]{40}$/.test(String(x)) ? short(String(x)) : (/^\d+$/.test(String(x)) ? String(x) : JSON.stringify(x))).join(", ")})`)}${v ? ` · value ${esc(eth(v))}` : ""}${t.gas_used ? ` · gas ${Number(t.gas_used).toLocaleString("en")}` : ""}${t.block_number ?? t.block ? ` · block ${Number(t.block_number ?? t.block).toLocaleString("en")}` : ""}</code>` : ""}</div><div class="r">${right}</div></a>`;
 }
 function renderAct(more) {
   const show = actAll ? ACT : ACT.slice(0, 8);
-  $("acts").innerHTML = ACT.length ? show.map(actRow).join("") : '<div class="hint">No transactions yet.</div>';
-  $("actMore").hidden = actAll || ACT.length <= 8; $("actMore").textContent = `Show all ${ACT.length}${more ? "+" : ""}`;
-  $("actCount").textContent = ACT.length ? `${ACT.length}${more ? "+" : ""} transactions` : "";
+  $("acts").innerHTML = ACT.length ? show.map(actRow).join("") : `<div class="hint">${tr("No transactions yet.")}</div>`;
+  $("actMore").hidden = actAll || ACT.length <= 8; $("actMore").textContent = tr("Show all {n}", { n: ACT.length + (more ? "+" : "") });
+  $("actCount").textContent = ACT.length ? tr("{n} transactions", { n: ACT.length + (more ? "+" : "") }) : "";
   $("cTx").textContent = ACT.length ? `${ACT.length}${more ? "+" : ""}` : "—";
   const d = ACT.find((t) => t.method === "__deploy"); if (d) $("cDep").textContent = `${when(Date.parse(d.timestamp) / 1000)} · ${first(d.from?.hash)}`;
 }
 $("actMore").addEventListener("click", () => { actAll = true; renderAct(); });
+setHood(hood);
+if (LANG !== "en") setLang(LANG); else $("lang").value = "en";
 activity(); setInterval(activity, 60000);
 if (window.ethereum) {
-  window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (me) reset("MetaMask disconnected this site."); return; } c = null; connect(); });
+  window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (me) reset(tr("MetaMask disconnected this site.")); return; } c = null; connect(); });
   window.ethereum.on?.("chainChanged", () => { if (me) { c = null; connect(); } });
   window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else readOnly(); }).catch(() => readOnly());
-} else { $("who").textContent = "MetaMask not found"; readOnly(); }
+} else { $("who").textContent = tr("MetaMask not found"); readOnly(); }
 setInterval(tick, 30000); setInterval(() => { if (c && !busy) load().catch(() => {}); }, 20000);
 }
 </script>
