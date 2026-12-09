@@ -104,7 +104,7 @@ section.sec{padding:44px 0 8px}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
 .panel h3{font-size:17px;margin-bottom:6px}.panel label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 .hint{font-size:13px;color:var(--mut);margin:10px 0 0}
-.full{width:100%}.giverow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{padding:0 6px}
+.full{width:100%}input.capped{border-color:var(--apr)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--apr) 35%,transparent)}.giverow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{padding:0 6px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 6px)),1fr));gap:10px}
 .pp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
 .pp{cursor:pointer;transition:border-color .2s,transform .2s}.pp:hover{border-color:var(--teal);transform:translateY(-1px)}.pp:focus{outline:none}.pp:focus-visible{outline:3px solid var(--apr);outline-offset:2px}
@@ -160,7 +160,7 @@ label.vis svg{width:100%;height:auto}.picker input:checked+label.vis{border-colo
       <div class="cols" id="cols"></div>
       <div>
         <div class="panel"><h3>Give to the open collection</h3>
-          <label for="amt">Amount, ETH</label>
+          <label for="amt">Amount, ETH (max 0.001)</label>
           <div class="giverow"><input id="amt" type="number" min="0" max="0.001" step="0.0001" value="0.0005"><button class="go" id="giveBtn" disabled>Give</button></div>
           <div class="quick" id="quick"><button data-q="0.0002">0.0002</button><button data-q="0.0005">0.0005</button><button data-q="0.001">0.001</button></div>
           <p class="hint" id="giveHint">There is no open collection yet.</p></div>
@@ -483,6 +483,15 @@ function render() {
 function tick() { if (!S) return; const l = S.end - Math.floor(Date.now() / 1000);
   $("countdown").textContent = S.closed ? "Election closed" : l > 0 ? `Closes in ${Math.floor(l / 86400)}d ${Math.floor(l % 86400 / 3600)}h ${Math.floor(l % 3600 / 60)}m` : "Voting period is over"; }
 
+// The contract caps one gift and one payment at 0.001 ETH (MAX_GIFT, MAX_PAYMENT): clamp the inputs and say why
+function capInput(id, label) {
+  const el = $(id); let warned = 0;
+  const fix = () => { const v = Number(el.value); if (el.value !== "" && v > 0.001) { el.value = "0.001";
+      el.classList.add("capped"); setTimeout(() => el.classList.remove("capped"), 900);
+      if (Date.now() - warned > 2500) { warned = Date.now(); toast(`Changed to 0.001 ETH — the contract allows at most 0.001 ETH per ${label}.`); } } };
+  el.addEventListener("input", fix); el.addEventListener("change", fix);
+}
+capInput("amt", "gift"); capInput("pAmt", "payment");
 const INIT = {}; ["people", "cols", "rqs", "plateBody", "nums", "s1t", "s2t", "s3t", "voteHint", "closeHint", "giveHint", "openHint", "propHint"].forEach((id) => { INIT[id] = $(id).innerHTML; });
 function reset(msg) { provider = signer = me = c = S = null; plateKey = null; Object.entries(INIT).forEach(([id, h]) => { $(id).innerHTML = h; });
   ["s1", "s2", "s3"].forEach((id) => { $(id).className = "st"; }); ["voteBtn", "closeBtn", "giveBtn", "openBtn", "propBtn"].forEach((id) => { $(id).disabled = true; });
