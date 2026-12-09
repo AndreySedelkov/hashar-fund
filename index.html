@@ -681,14 +681,14 @@ function colParts(i, inModal) {
   // live pictures: steam, flame and waves keep moving; the fill plays from empty the first time a card is seen, and from the old level when a gift arrives
   const q = inModal ? 0 : cardPlayed.has(i) ? (cardP[i] ?? p) : 0; if (!inModal) cardP[i] = p;
   const pic = VIS[vk].fn(p, q, true);
-  // money left in this collection: a step line that drops with every paid payment; a proposal still waiting for seal 2 is drawn dashed
+  // money left in this collection: a line that slopes down with every paid payment; a proposal still waiting for seal 2 is drawn dashed
   let burn = "";
   if (pays.length && k.raised > 0n) { const R0 = Number(ethers.formatEther(k.raised)), pts = [R0], pend = []; let L = R0;
     pays.filter(([r]) => r.paid).forEach(([r]) => { L -= Number(ethers.formatEther(r.amount)); pts.push(Math.max(0, L)); });
     let L2 = L; pays.filter(([r]) => !r.paid).forEach(([r]) => { L2 -= Number(ethers.formatEther(r.amount)); pend.push(Math.max(0, L2)); });
     const n = pts.length + pend.length - 1 || 1, W = 300, H = 80, X = (j) => (j / n) * W, Y = (v) => 6 + (1 - v / R0) * (H - 12);
-    let d = `M0 ${Y(pts[0])}`; for (let j = 1; j < pts.length; j++) d += ` H${X(j)} V${Y(pts[j])}`; const endX = pend.length ? X(pts.length - 1) : W; d += ` H${endX}`;
-    let dp = ""; if (pend.length) { dp = `M${X(pts.length - 1)} ${Y(pts[pts.length - 1])}`; pend.forEach((v, j) => { dp += ` H${X(pts.length + j)} V${Y(v)}`; }); dp += ` H${W}`; }
+    let d = `M0 ${Y(pts[0])}`; for (let j = 1; j < pts.length; j++) d += ` L${X(j)} ${Y(pts[j])}`; if (!pend.length && pts.length < n + 1) d += ` H${W}`;
+    let dp = ""; if (pend.length) { dp = `M${X(pts.length - 1)} ${Y(pts[pts.length - 1])}`; pend.forEach((v, j) => { dp += ` L${X(pts.length + j)} ${Y(v)}`; }); }
     const u = ++uid, lastL = pts[pts.length - 1], fmt = (v) => String(Number(v.toFixed(6)));
     burn = `<div class="burn"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="${esc(tr("Money left in this collection"))}"><defs><linearGradient id="bg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".35"/><stop offset="1" stop-color="var(--teal)" stop-opacity="0"/></linearGradient></defs>
       <path d="${d} V${H} H0 Z" fill="url(#bg${u})"/><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${dp ? `<path d="${dp}" fill="none" stroke="var(--pom)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>` : ""}</svg>
