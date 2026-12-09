@@ -21,7 +21,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Syne,Manrope,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
-button{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.2;font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button.go{background:var(--pom);border-color:var(--pom);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
 button:disabled{opacity:.42;cursor:not-allowed}:is(button,input,select,label.vis):focus-visible{outline:3px solid var(--apr);outline-offset:2px}
 input,select{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -98,6 +98,7 @@ section.sec{padding:44px 0 8px}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
 .panel h3{font-size:17px;margin-bottom:6px}.panel label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
 .hint{font-size:13px;color:var(--mut);margin:10px 0 0}
+.full{width:100%}.giverow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{padding:0 6px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 6px)),1fr));gap:10px}
 .pp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
 .pp.me{border-color:var(--apr)}.pp.lead{background:var(--tl);border-color:var(--teal)}
@@ -115,10 +116,10 @@ section.sec{padding:44px 0 8px}
       <div>
         <div class="panel"><h3>Your vote</h3>
           <label for="cand">Candidate</label><select id="cand"></select>
-          <div style="margin-top:14px"><button class="go" id="voteBtn" disabled>Vote</button></div>
+          <div style="margin-top:14px"><button class="full go" id="voteBtn" disabled>Vote</button></div>
           <p class="hint" id="voteHint">Connect a resident address to vote.</p></div>
         <div class="panel" id="closeBox" style="margin-top:14px"><h3>Close the election</h3>
-          <button class="tl" id="closeBtn" disabled>Close election</button>
+          <button class="full tl" id="closeBtn" disabled>Close election</button>
           <p class="hint" id="closeHint">Organiser only — after 13 Dec, or as soon as all eight have voted, and at least half voted.</p></div>
       </div>
     </div>
@@ -139,18 +140,18 @@ label.vis svg{width:100%;height:auto}.picker input:checked+label.vis{border-colo
   <section class="sec" id="collections">
     <div class="sh"><div><h2>Collections</h2><p>A leader opens a collection for one purpose and picks how it is drawn. Gifts go to the open one, at most 0.001 ETH each; the next opens when it is full or its 14 days are over.</p></div></div>
     <div class="lay">
-      <div class="cols" id="cols"><div class="hint">No collections yet.</div></div>
+      <div class="cols" id="cols"></div>
       <div>
         <div class="panel"><h3>Give to the open collection</h3>
           <label for="amt">Amount, ETH</label>
-          <div style="display:flex;gap:8px"><input id="amt" type="number" min="0" max="0.001" step="0.0001" value="0.0005"><button class="go" id="giveBtn" disabled>Give</button></div>
-          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap" id="quick"><button data-q="0.0002">0.0002</button><button data-q="0.0005">0.0005</button><button data-q="0.001">0.001</button></div>
+          <div class="giverow"><input id="amt" type="number" min="0" max="0.001" step="0.0001" value="0.0005"><button class="go" id="giveBtn" disabled>Give</button></div>
+          <div class="quick" id="quick"><button data-q="0.0002">0.0002</button><button data-q="0.0005">0.0005</button><button data-q="0.001">0.001</button></div>
           <p class="hint" id="giveHint">There is no open collection yet.</p></div>
         <div class="panel" style="margin-top:14px"><h3>Open a collection</h3>
           <label for="cWhat">What is it for</label><input id="cWhat" maxlength="100" placeholder="Plov for 40 people">
           <label for="cGoal">Goal, ETH</label><input id="cGoal" type="number" min="0" step="0.0001" value="0.001">
           <label>How it fills up</label><div class="picker" id="picker"></div>
-          <div style="margin-top:14px"><button class="tl" id="openBtn" disabled>Open collection</button></div>
+          <div style="margin-top:14px"><button class="full tl" id="openBtn" disabled>Open collection</button></div>
           <p class="hint" id="openHint">Only the three elected leaders can open a collection.</p></div>
       </div>
     </div>
@@ -158,6 +159,17 @@ label.vis svg{width:100%;height:auto}.picker input:checked+label.vis{border-colo
 
 <style>
 .rqs{display:grid;gap:12px}
+#cols:has(.empty),#rqs:has(.empty){align-self:stretch}
+.empty{grid-column:1/-1;min-height:300px;border:2px dashed var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;background:color-mix(in srgb,var(--card) 45%,transparent)}
+.empty h3{font-size:20px;margin:0}.empty>p{margin:0;color:var(--mut);max-width:440px;font-size:14px}
+.fan{display:flex;justify-content:center;margin-bottom:4px}.fan>div{width:118px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.fan>div svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.fan>div:nth-child(1){transform:rotate(-8deg) translate(14px,8px)}.fan>div:nth-child(2){position:relative;z-index:1;transform:translateY(-4px)}.fan>div:nth-child(3){transform:rotate(8deg) translate(-14px,8px)}
+.esteps{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px;width:min(440px,100%);text-align:left}
+.esteps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;line-height:1.45}
+.esteps b.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tl);color:var(--ink);font:800 13px Manrope,sans-serif}
+.estat{font-size:12.5px;font-weight:800;color:var(--teal);margin:2px 0 0}
+.sealart{display:flex;align-items:center;gap:10px;margin-bottom:4px}.sealart .ar{color:var(--mut);font:800 22px Manrope,sans-serif}
 .rq{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center}
 .rq h3{font-size:17px}.rq .big{font:800 24px Manrope,sans-serif;white-space:nowrap;text-align:right}
 .seals{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
@@ -170,14 +182,14 @@ footer{padding:48px 0 90px;color:var(--mut);font-size:13px;border-top:1.5px soli
   <section class="sec" id="requests">
     <div class="sh"><div><h2>Payments</h2><p>Seal one: a leader proposes. Seal two: a different leader approves, and the money goes out in the same transaction. A leader can never be paid.</p></div></div>
     <div class="lay">
-      <div class="rqs" id="rqs"><div class="hint">No payment requests yet.</div></div>
+      <div class="rqs" id="rqs"></div>
       <div class="panel"><h3>Propose a payment</h3>
         <label for="pCol">From collection</label><select id="pCol"></select>
         <label for="pWhat">What</label><input id="pWhat" maxlength="120" placeholder="10 shovels, hardware shop at Chorsu">
         <label for="pTo">Recipient</label><select id="pTo"></select>
         <div id="pToOther" hidden><label for="pToAddr">Recipient address</label><input id="pToAddr" class="mono" placeholder="0x… a shop, a cook — anyone but a leader" autocomplete="off" spellcheck="false"></div>
         <label for="pAmt">Amount, ETH (max 0.001)</label><input id="pAmt" type="number" min="0" max="0.001" step="0.0001" value="0.001">
-        <div style="margin-top:14px"><button class="tl" id="propBtn" disabled>Propose</button></div>
+        <div style="margin-top:14px"><button class="full tl" id="propBtn" disabled>Propose</button></div>
         <p class="hint" id="propHint">Leaders only, from a full collection with money left.</p></div>
     </div>
   </section>
@@ -315,6 +327,21 @@ function demo() { if (c && (!S || S.cols.length)) return; const k = VKEYS[demoI+
   const q0 = Math.max(0, ex - 35);
   swapPlate(VIS[k].fn(ex, q0, true) + `<div class="cap"><div><div class="sub">Preview · one of six looks</div><h3>${VIS[k].label}</h3></div><div class="amt"><span data-from="${q0}" data-to="${ex}">${q0}</span>% <small>example</small></div></div><div class="chips"><span class="sub">${note}</span></div>`, "demo-" + k); }
 demo(); setInterval(demo, 3500);
+const steps = (a) => `<ol class="esteps">${a.map((t, i) => `<li><b class="n">${i + 1}</b><span>${t}</span></li>`).join("")}</ol>`;
+function emptyCols(st) {
+  const art = [["kazan", 65], ["coins", 90], ["shovels", 40]].map(([k, p]) => `<div>${VIS[k].fn(p, p, false)}</div>`).join("");
+  return `<div class="empty"><div class="fan" aria-hidden="true">${art}</div><h3>Your street’s collections will appear here</h3>
+  <p>Each collection is one shared goal — plov for the wedding, shovels for the yard — drawn as it fills up.</p>
+  ${steps(["A leader opens it: what it is for, the goal in ETH, and one of six looks.", "Neighbours give up to 0.001 ETH each; the picture fills up live.", "Full — leaders can spend it with two seals. Not full in 14 days — everyone can take their gift back."])}
+  ${st ? `<p class="estat">${st}</p>` : ""}</div>`; }
+function emptyRqs(st) {
+  const sl = (on) => `<svg width="54" height="54" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="${on ? "#cf2f48" : "none"}" stroke="${on ? "#cf2f48" : "#9fb2b0"}" stroke-width="2" stroke-dasharray="${on ? "0" : "4 4"}"/>${on ? '<circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M14 20l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' : ""}</svg>`;
+  return `<div class="empty"><div class="sealart" aria-hidden="true">${sl(true)}<span class="ar">+</span>${sl(false)}<span class="ar">→</span>${VIS.coins.fn(100, 100, false).replace("<svg", '<svg width="64" height="56"')}</div>
+  <h3>Payments will appear here</h3>
+  <p>Money leaves the fund only with two seals from two different leaders — every payment is listed here with both names.</p>
+  ${steps(["A leader proposes: what it is for, who gets paid and how much (up to 0.001 ETH) from a full collection.", "A different leader approves — the money goes out in the same transaction.", "Leaders can never pay themselves; anyone can check each payment on Etherscan."])}
+  ${st ? `<p class="estat">${st}</p>` : ""}</div>`; }
+$("cols").innerHTML = emptyCols("Connect MetaMask to load the collections."); $("rqs").innerHTML = emptyRqs("Connect MetaMask to load the payments.");
 $("picker").innerHTML = VKEYS.map((k, i) => `<input type="radio" name="vis" id="v-${k}" value="${k}"${i ? "" : " checked"}><label class="vis" for="v-${k}">${VIS[k].fn(EX[k] ?? 60, EX[k] ?? 60, false)}${VIS[k].label}</label>`).join("");
 
 async function connect() {
@@ -382,7 +409,7 @@ function render() {
   $("cols").innerHTML = S.cols.length ? S.cols.map((k, i) => { const [vk, title] = tagOf(k.what), full = k.raised >= k.goal, exp = !full && S.now > Number(k.deadline), p = pctOf(k);
     return `<div class="cc">${VIS[vk].fn(p, p, false)}<span class="badge ${full ? "full" : exp ? "exp" : "open"}">${full ? "full" : exp ? "expired" : "open"}</span><h3>#${i} · ${esc(title)}</h3>
     <div class="kv"><span>Raised <b>${esc(eth(k.raised))}</b> of <b>${esc(eth(k.goal))}</b></span><span>Spent <b>${esc(eth(k.spent))}</b></span><span>Left <b>${esc(eth(k.raised - k.spent))}</b></span><span>Ends <b>${when(k.deadline)}</b></span><span>By <b>${esc(first(k.openedBy))}</b></span>${S.myGiven[i] > 0n ? `<span>You gave <b>${esc(eth(S.myGiven[i]))}</b></span>` : ""}</div>
-    ${exp && S.myGiven[i] > 0n ? `<button data-refund="${i}">Refund my ${esc(eth(S.myGiven[i]))}</button>` : ""}</div>`; }).reverse().join("") : '<div class="hint">No collections yet. After the election a leader opens the first one.</div>';
+    ${exp && S.myGiven[i] > 0n ? `<button data-refund="${i}">Refund my ${esc(eth(S.myGiven[i]))}</button>` : ""}</div>`; }).reverse().join("") : emptyCols(S.closed ? "Waiting for a leader to open the first one." : "The first one can open after the election.");
   $("giveBtn").disabled = !open;
   $("giveHint").textContent = open ? `Goes to #${S.cols.length - 1} “${tagOf(last.what)[1]}”. Still needed: ${eth(last.goal - last.raised)}.` : !S.closed ? "Collections open after the election." : "There is no open collection right now.";
   const canOpen = R.leader && (!last || last.raised >= last.goal || S.now > Number(last.deadline));
@@ -394,7 +421,7 @@ function render() {
   $("rqs").innerHTML = S.rqs.length ? S.rqs.map((r, i) => { const can = R.leader && !r.paid && low(r.proposer) !== m;
     return `<div class="rq"><div><h3>#${i} · ${esc(r.what)}</h3><div class="kv"><span>From <b>#${r.collection} ${esc(tagOf(S.cols[Number(r.collection)]?.what || "")[1])}</b></span><span>To <b>${esc(name(r.to))}</b></span></div>
     <div class="seals">${seal(true, name(r.proposer), "SEAL 1 · PROPOSED")}${seal(r.paid, r.paid ? name(r.approver) : "waiting for another leader", "SEAL 2 · APPROVED")}</div></div>
-    <div><div class="big">${esc(eth(r.amount))}</div><div style="text-align:right;margin-top:8px">${r.paid ? '<span class="badge full">paid</span>' : can ? `<button class="go" data-approve="${i}">Approve &amp; pay</button>` : '<span class="badge open">waiting</span>'}</div></div></div>`; }).reverse().join("") : '<div class="hint">No payment requests yet.</div>';
+    <div><div class="big">${esc(eth(r.amount))}</div><div style="text-align:right;margin-top:8px">${r.paid ? '<span class="badge full">paid</span>' : can ? `<button class="go" data-approve="${i}">Approve &amp; pay</button>` : '<span class="badge open">waiting</span>'}</div></div></div>`; }).reverse().join("") : emptyRqs(S.cols.length ? "No payments yet — a leader proposes the first one from a full collection." : "Payments start once a collection is full.");
   const fc = S.cols.map((k, i) => [k, i]).filter(([k]) => k.raised >= k.goal && k.raised > k.spent);
   $("pCol").innerHTML = fc.length ? fc.map(([k, i]) => `<option value="${i}">#${i} · ${esc(tagOf(k.what)[1])} · left ${esc(eth(k.raised - k.spent))}</option>`).join("") : '<option value="">no full collection with money left</option>';
   const keep = $("pTo").value;
