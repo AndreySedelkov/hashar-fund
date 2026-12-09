@@ -107,6 +107,10 @@ section.sec{padding:44px 0 8px}
 .full{width:100%}.giverow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{padding:0 6px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 6px)),1fr));gap:10px}
 .pp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.people{align-items:start}.pp{cursor:pointer;transition:border-color .2s,box-shadow .2s}.pp:hover{border-color:var(--teal)}.pp.open{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pv{grid-column:1/-1;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:10px;font-size:13px}.pv .lbl{color:var(--mut);font-weight:700;font-size:12px;margin-bottom:6px}
+.pv .vs{display:flex;flex-wrap:wrap;gap:6px}.pv .vs span{background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:700;font-size:12.5px}.pv .mut{color:var(--mut)}
+.pv.anim{animation:pvin .25s ease-out}@keyframes pvin{from{opacity:0;transform:translateY(-4px)}}
 .pp.me{border-color:var(--apr)}.pp.lead{background:var(--tl);border-color:var(--teal)}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Manrope,sans-serif;color:#fff;flex:none}
 .pp .n{font-weight:700;line-height:1.25}.pp .a{font-size:12px;color:var(--mut);margin-top:2px}.pp .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pp .tags:empty{display:none}
@@ -116,7 +120,7 @@ section.sec{padding:44px 0 8px}
 .cd{font:700 14px Manrope,sans-serif;color:var(--teal);white-space:nowrap}
 </style>
   <section class="sec" id="election">
-    <div class="sh"><div><h2>Election</h2><p>Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first.</p></div><div class="cd" id="countdown"></div></div>
+    <div class="sh"><div><h2>Election</h2><p>Every resident has one vote and cannot vote for themselves. The three with most votes become the leaders; a tie goes to the one listed first. Tap a resident to see who voted for them.</p></div><div class="cd" id="countdown"></div></div>
     <div class="lay">
       <div class="people" id="people"><div class="hint">Connect MetaMask to load the eight residents from the contract.</div></div>
       <div>
@@ -430,7 +434,8 @@ function render() {
   const mx = Math.max(1, ...S.vts.map(Number));
   $("people").innerHTML = S.res.map((a, i) => { const nm = name(a), ini = nm.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
     const tags = (isL(a) ? '<span class="tg l">leader</span>' : "") + (S.vtd[i] ? '<span class="tg vt">voted</span>' : "") + (low(a) === m ? '<span class="tg">you</span>' : "");
-    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>vote${Number(S.vts[i]) === 1 ? "" : "s"}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div></div>`; }).join("");
+    const op = openPP.has(low(a));
+    return `<div class="pp${low(a) === m ? " me" : ""}${isL(a) ? " lead" : ""}${op ? " open" : ""}" data-pp="${esc(a)}" role="button" tabindex="0" aria-expanded="${op}"><div class="av" style="background:${AVC[i % 8]}">${esc(ini)}</div><div><div class="n">${esc(nm)}</div><div class="a mono">${esc(short(a))}</div><div class="tags">${tags}</div></div><div class="v">${S.vts[i]}<small>vote${Number(S.vts[i]) === 1 ? "" : "s"}</small></div><div class="vb"><i style="width:${Number(S.vts[i]) / mx * 100}%"></i></div>${op ? voterHTML(a) : ""}</div>`; }).join("");
   $("cand").innerHTML = S.res.filter((a) => low(a) !== m).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("");
   $("voteBtn").disabled = !(R.resident && !R.voted && !S.closed && S.now <= S.end);
   $("voteHint").textContent = S.closed ? "The election is closed." : !R.resident ? "This address is not a resident — only residents vote." : R.voted ? "You have voted. Thank you!" : S.now > S.end ? "Voting ended on 13 Dec." : "Pick a candidate, then confirm in MetaMask with “Added protection” off.";
@@ -517,14 +522,30 @@ async function readOnly() {
   }
 }
 const BS = "https://eth-sepolia.blockscout.com/api/v2", DEPLOY_TX = "0xdfc72e8afbaf004d74b35c266347a6d06aacabfc5140ab6a8894717264da7581";
-let ACT = [], actAll = false;
+let ACT = [], actAll = false, actOK = false;
+const openPP = new Set();
+function votersOf(a) { return ACT.filter((t) => t.method === "vote" && (t.status ? t.status === "ok" : t.result === "success") && low(t.decoded_input?.parameters?.[0]?.value) === low(a)).map((t) => t.from?.hash).reverse(); }
+function voterHTML(a, anim) {
+  const i = S ? S.res.findIndex((x) => low(x) === low(a)) : -1, n = i >= 0 ? Number(S.vts[i]) : 0, nm = first(a);
+  if (!n) return `<div class="pv${anim ? " anim" : ""}"><span class="mut">Nobody has voted for ${esc(nm)} yet.</span></div>`;
+  const vs = votersOf(a), more = n - vs.length;
+  const list = vs.map((v) => `<span>${esc(name(v))}</span>`).join("");
+  const tail = more > 0 ? `<span class="mut" style="border-style:dashed">${actOK ? `+${more} — still being indexed` : `${more} vote${more === 1 ? "" : "s"} · names on Etherscan`}</span>` : "";
+  return `<div class="pv${anim ? " anim" : ""}"><div class="lbl">Voted for ${esc(nm)} (${n})</div><div class="vs">${list}${tail}</div></div>`;
+}
+function fillPV() { document.querySelectorAll("#people .pp.open").forEach((el) => { const old = el.querySelector(".pv"); const t = document.createElement("div"); t.innerHTML = voterHTML(el.dataset.pp); old ? old.replaceWith(t.firstChild) : el.appendChild(t.firstChild); }); }
+function togglePP(el) { const a = el.dataset.pp, k = low(a), on = !openPP.has(k);
+  if (on) { openPP.add(k); const t = document.createElement("div"); t.innerHTML = voterHTML(a, true); el.appendChild(t.firstChild); } else { openPP.delete(k); el.querySelector(".pv")?.remove(); }
+  el.classList.toggle("open", on); el.setAttribute("aria-expanded", on); }
+$("people").addEventListener("click", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el) togglePP(el); });
+$("people").addEventListener("keydown", (e) => { const el = e.target.closest(".pp[data-pp]"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); togglePP(el); } });
 const getJ = (u) => fetch(u, { headers: { accept: "application/json" } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 async function activity() {
   try {
     const [list, dep] = await Promise.all([getJ(`${BS}/addresses/${CONTRACT}/transactions`), getJ(`${BS}/transactions/${DEPLOY_TX}`).catch(() => null)]);
     const rows = (list.items || []).filter((t) => low(t.to?.hash) === low(CONTRACT));
     if (dep && !rows.some((t) => low(t.hash) === low(DEPLOY_TX))) rows.push({ ...dep, method: "__deploy" });
-    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); renderAct(list.next_page_params);
+    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); actOK = true; renderAct(list.next_page_params); fillPV();
   } catch {
     if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>History could not be loaded here</h3><p>The full list of transactions is always on Etherscan.</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">Open on Etherscan ↗</a></div>`;
   }
