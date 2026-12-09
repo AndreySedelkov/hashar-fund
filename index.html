@@ -247,7 +247,11 @@ code.hx{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--teal);b
 .qrbig ol{text-align:left;margin:0;padding-left:20px;font-size:14px;line-height:1.7}.qrbig .mono{color:var(--mut);font-size:12px}
 #printArea{display:none}
 @media print{@page{size:A4;margin:14mm}:root,:root[data-theme]{color-scheme:light!important}html,body{background:#fff!important}body>:not(#printArea):not(#inkDefs){display:none!important}
-#printArea{display:block!important;color-scheme:light;color:#10292b;background:#fff}#printArea .rc{max-width:150mm;margin:0 auto;padding:0;background:#fff;break-inside:avoid}
+#printArea{display:block!important;color-scheme:light;color:#10292b;background:#fff}
+#printArea .rc{max-width:150mm;margin:6mm auto 0;padding:0 0 20px;background:#f6f8f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%230d5d61' opacity='.03'%3E%3Crect x='7' y='7' width='16' height='16'/%3E%3Crect x='7' y='7' width='16' height='16' transform='rotate(45 15 15)'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -50px top 40px/48%;border:1.5px solid #dbe5e3;border-radius:20px;overflow:hidden;break-inside:avoid}
+#printArea .rc-top{background:#0d5d61 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5' opacity='.18'%3E%3Cpath d='M24 3 L33 24 L24 45 L15 24Z'/%3E%3Cpath d='M0 24h6M42 24h6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%23fff' opacity='.18'/%3E%3C/svg%3E");padding:18px 24px;border:0;margin:0}#printArea .rc-top .brand{color:#fff}#printArea .rc-no{color:#cfe9e6}
+#printArea .rc>:not(.rc-top){margin-left:24px;margin-right:24px}#printArea .rc-amt{margin-top:20px}#printArea .rc dl{background:#fff;border:1.5px solid #dbe5e3;border-radius:14px;padding:12px 14px}
+#printArea .rc-seals{border-top:2px dashed #dbe5e3}#printArea .rc-foot{border-top:1.5px solid #dbe5e3;padding-top:12px}#printArea .rc-foot .qr{border:4px solid #fff}
 #printArea a{color:#0d5d61;text-decoration:none}#printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .rq h3{font-size:17px}.rq .big{font:800 24px Manrope,sans-serif;white-space:nowrap;text-align:right}
 .seals{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
