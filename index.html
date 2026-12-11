@@ -391,10 +391,11 @@ function qrSVG(text, px, cls) { if (!window.qrcode) return ""; try { const q = q
   return `<svg class="qr${cls ? " " + cls : ""}" width="${px}" height="${px}" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0b1718"/></svg>`; } catch { return ""; } }
 const SITE = "https://andreysedelkov.github.io/hashar-fund/", GIVE_LINK = "https://metamask.app.link/dapp/andreysedelkov.github.io/hashar-fund/#give";
 const qrAmt = () => { const v = Number(String($("amt").value).replace(",", ".")); return v > 0 && v <= 0.001 ? String(Math.round(v * 1e6) / 1e6) : "0.0005"; };
-const giveLink = (a) => GIVE_LINK + "=" + a;
-let pendingGive = (() => { const m = location.hash.match(/^#give=([0-9]*\.?[0-9]+)$/); const v = m ? Number(m[1]) : 0; return v > 0 && v <= 0.001 ? m[1] : null; })();
+const giveLink = (a) => "https://metamask.app.link/dapp/andreysedelkov.github.io/hashar-fund/?give=" + a;
+const IN_MM = /MetaMaskMobile/i.test(navigator.userAgent), FROM_QR = location.hash.startsWith("#give") || new URLSearchParams(location.search).has("give");
+let pendingGive = (() => { const q = new URLSearchParams(location.search).get("give") || (location.hash.match(/^#give=(.+)$/) || [])[1] || ""; const v = /^[0-9]*\.?[0-9]+$/.test(q) ? Number(q) : 0; return v > 0 && v <= 0.001 ? q : null; })();
 const giveQRInner = () => { const a = qrAmt(); return `${qrSVG(giveLink(a), 120)}<div><b>${tr("Scan to give {v} ETH from your phone", { v: a })}</b><span>${tr("MetaMask opens with this gift ready — just confirm. The amount follows the field above.")}</span></div>`; };
-function paintGiveQR() { const b = document.querySelector("#giveQR .plateqr"); if (b && window.qrcode) b.innerHTML = giveQRInner(); if ($("qrDlg").open) drawQRDlg(); }
+function paintGiveQR() { const b = document.querySelector("#giveQR .plateqr"); if (b && window.qrcode) b.innerHTML = giveQRInner(); document.querySelectorAll(".plateqr").forEach((x) => { if (!x.closest("#giveQR") && window.qrcode) { const q = qrAmt(); x.innerHTML = `${qrSVG(giveLink(q), 76)}<div><b>${tr("Scan to give {v} ETH from your phone", { v: q })}</b><span>${tr("Opens in MetaMask · up to 0.001 ETH")}</span></div>`; } }); if ($("qrDlg").open) drawQRDlg(); }
 
 /* ---------- the five ways a collection fills up (viewBox 460×400) ---------- */
 const VIS = {
@@ -557,7 +558,7 @@ function render() {
     const full = last.raised >= last.goal, exp = !full && S.now > Number(last.deadline), days = Math.max(0, Math.ceil((Number(last.deadline) - S.now) / 86400));
     const chips = S.res.map((a, i) => [a, S.lastGifts[i]]).filter(([, g]) => g > 0n).map(([a, g]) => `<span class="chip${low(a) === m ? " me" : ""}">${esc(first(a))} +${esc(num(g))}</span>`).join("");
     const rNow = Number(ethers.formatEther(last.raised)), rWas = seenR[id] ?? rNow; seenR[id] = rNow;
-    swapPlate(VIS[vk].fn(p, q, true) + `<div class="cap"><div><div class="sub">${tr("Collection #{i}", { i: id })} · ${full ? tr("full — ready to spend") : exp ? tr("time is over, givers can refund") : tr("open · {n} left", { n: plural(days, "day") })}</div><h3>${esc(title)}</h3></div><div class="amt"><span data-from="${rWas}" data-to="${rNow}" data-dec="6">${esc(num(last.raised))}</span> <small>${tr("of {g}", { g: esc(eth(last.goal)) })}</small></div></div><div class="chips">${chips || `<span class="sub">${tr("No gifts yet — be the first.")}</span>`}</div>${!full && !exp && window.qrcode ? `<button class="plateqr" data-qr="1">${qrSVG(GIVE_LINK, 76)}<div><b>${tr("Scan to give from your phone")}</b><span>${tr("Opens in MetaMask · up to 0.001 ETH")}</span></div></button>` : ""}`, "col-" + id);
+    swapPlate(VIS[vk].fn(p, q, true) + `<div class="cap"><div><div class="sub">${tr("Collection #{i}", { i: id })} · ${full ? tr("full — ready to spend") : exp ? tr("time is over, givers can refund") : tr("open · {n} left", { n: plural(days, "day") })}</div><h3>${esc(title)}</h3></div><div class="amt"><span data-from="${rWas}" data-to="${rNow}" data-dec="6">${esc(num(last.raised))}</span> <small>${tr("of {g}", { g: esc(eth(last.goal)) })}</small></div></div><div class="chips">${chips || `<span class="sub">${tr("No gifts yet — be the first.")}</span>`}</div>${!full && !exp && window.qrcode ? `<button class="plateqr" data-qr="1">${qrSVG(giveLink(qrAmt()), 76)}<div><b>${tr("Scan to give {v} ETH from your phone", { v: qrAmt() })}</b><span>${tr("Opens in MetaMask · up to 0.001 ETH")}</span></div></button>` : ""}`, "col-" + id);
   } else if (!$("plateBody").querySelector(".cap .amt small")) demo();
 
   // election
@@ -581,7 +582,7 @@ function render() {
     return `<div class="cc big${P.seen ? " inview" : ""}" data-ci="${i}">${P.full}</div>`; }).reverse().join("") : emptyCols(tr(S.closed ? "Waiting for a leader to open the first one." : "The first one can open after the election."));
   fillCol(); watchCards();
   $("giveBtn").disabled = !open;
-  if (open && pendingGive && me && !busy) { const a = pendingGive; pendingGive = null; try { history.replaceState(null, "", location.pathname + location.search + "#give"); } catch {}
+  if (open && pendingGive && me && !busy) { const a = pendingGive; pendingGive = null; try { history.replaceState(null, "", location.pathname + "#give"); } catch {}
     setTimeout(() => { $("amt").value = a; paintInputs(); $("amt").closest(".panel").scrollIntoView({ block: "center" }); $("giveBtn").click(); }, 400); }
   const lastFull = last && last.raised >= last.goal, nG = last ? S.lastGifts.filter((g) => g > 0n).length : 0;
   $("giveQR").innerHTML = open ? (window.qrcode ? `<button class="plateqr" data-qr="1">${giveQRInner()}</button>` : "")
@@ -701,7 +702,7 @@ document.addEventListener("click", (e) => { const q = e.target.closest("[data-qa
 $("qrX").addEventListener("click", () => $("qrDlg").close()); $("qrDlg").addEventListener("click", (e) => { if (e.target === $("qrDlg")) $("qrDlg").close(); });
 $("qrBtn").addEventListener("click", openQR);
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-receipt]"); if (b) openReceipt(Number(b.dataset.receipt)); if (e.target.closest("[data-qr]")) openQR(); });
-if (location.hash.startsWith("#give")) setTimeout(() => { $("amt").closest(".panel").scrollIntoView({ behavior: "smooth", block: "center" }); }, 1200);
+if (FROM_QR) setTimeout(() => { $("amt").closest(".panel").scrollIntoView({ behavior: "smooth", block: "center" }); }, 1200);
 /* under the hood: show the contract call behind every action */
 const HK = "hashar-hood"; let hood = false; try { hood = localStorage.getItem(HK) === "1"; } catch {}
 function setHood(on) { hood = on; root.classList.toggle("hood", on); $("hood").setAttribute("aria-pressed", on); try { localStorage.setItem(HK, on ? "1" : "0"); } catch {} if (ACT.length) renderAct(); }
@@ -849,7 +850,7 @@ activity(); setInterval(activity, 60000);
 if (window.ethereum) {
   window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (me) reset(tr("MetaMask disconnected this site.")); return; } c = null; connect(); });
   window.ethereum.on?.("chainChanged", (id) => { if (me && !(busy && isSep(id))) { c = null; connect(); } });
-  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else { readOnly(); if (location.hash.startsWith("#give")) connect(); } }).catch(() => readOnly());
+  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else { readOnly(); if (FROM_QR || IN_MM) connect(); } }).catch(() => readOnly());
 } else { $("who").textContent = tr("MetaMask not found"); readOnly(); }
 setInterval(tick, 30000); setInterval(() => { if (c && !busy) load().catch(() => {}); }, 20000);
 }
