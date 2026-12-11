@@ -829,7 +829,7 @@ activity(); setInterval(activity, 60000);
 if (window.ethereum) {
   window.ethereum.on?.("accountsChanged", (a) => { if (!a || !a.length) { if (me) reset(tr("MetaMask disconnected this site.")); return; } c = null; connect(); });
   window.ethereum.on?.("chainChanged", () => { if (me) { c = null; connect(); } });
-  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else readOnly(); }).catch(() => readOnly());
+  window.ethereum.request({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect(); else { readOnly(); if (location.hash === "#give") connect(); } }).catch(() => readOnly());
 } else { $("who").textContent = tr("MetaMask not found"); readOnly(); }
 setInterval(tick, 30000); setInterval(() => { if (c && !busy) load().catch(() => {}); }, 20000);
 }
