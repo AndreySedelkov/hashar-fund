@@ -364,6 +364,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeLab
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const low = (a) => (a || "").toLowerCase(), short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";
+NAMES["0x02b75c782186b7615730a246d0b366d54fa38772"] = NAMES["0x02b75c782186b7615730a246d0b366d54fa38772"] || "SOC4190 course (instructor)";
 const name = (a) => NAMES[low(a)] || short(a), first = (a) => name(a).split(" ")[0];
 const num = (wei) => { const s = ethers.formatEther(wei); return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s; };
 const eth = (wei) => num(wei) + " ETH";
