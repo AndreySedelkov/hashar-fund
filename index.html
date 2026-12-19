@@ -611,7 +611,8 @@ function render() {
   const fc = S.cols.map((k, i) => [k, i]).filter(([k]) => k.raised >= k.goal && k.raised > k.spent);
   $("pCol").innerHTML = fc.length ? fc.map(([k, i]) => `<option value="${i}">#${i} · ${esc(tagOf(k.what)[1])} · ${tr("left")} ${esc(eth(k.raised - k.spent))}</option>`).join("") : `<option value="">${tr("no full collection with money left")}</option>`;
   const keep = $("pTo").value;
-  $("pTo").innerHTML = S.res.filter((a) => !isL(a)).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("") + `<option value="other">${tr("Other address…")}</option>`;
+  const COURSE = "0x02B75C782186B7615730A246D0b366d54Fa38772";
+  $("pTo").innerHTML = S.res.filter((a) => !isL(a)).map((a) => `<option value="${esc(a)}">${esc(name(a))} · ${esc(short(a))}</option>`).join("") + (isL(COURSE) ? "" : `<option value="${COURSE}">${esc(name(COURSE))} · ${esc(short(COURSE))}</option>`) + `<option value="other">${tr("Other address…")}</option>`;
   if ([...$("pTo").options].some((o) => o.value === keep)) $("pTo").value = keep;
   $("pToOther").hidden = $("pTo").value !== "other";
   $("propBtn").disabled = !(R.leader && fc.length);
