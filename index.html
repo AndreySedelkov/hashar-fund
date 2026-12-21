@@ -539,6 +539,7 @@ async function load() {
   const rqs = await Promise.all([...Array(Number(rc)).keys()].map((i) => c.requests(i)));
   S = { org, end: Number(end), res, vts, vtd, tv: Number(tv), closed, leaders: closed ? leaders.map(String) : [], cols, myGiven, gifts, lastGifts, rqs, bal, now: Number(blk.timestamp) };
   render(); fillDlg();
+  if (actOK) mergeVia();
 }
 const role = () => { const m = low(me), i = S.res.findIndex((a) => low(a) === m); return { resident: i >= 0, voted: i >= 0 && S.vtd[i], leader: S.leaders.some((a) => low(a) === m), org: low(S.org) === m }; };
 const pctOf = (k) => k.goal > 0n ? Math.min(100, Number(k.raised * 10000n / k.goal) / 100) : 0;
@@ -801,6 +802,24 @@ async function readOnly() {
 }
 const BS = "https://eth-sepolia.blockscout.com/api/v2", DEPLOY_TX = "0xdfc72e8afbaf004d74b35c266347a6d06aacabfc5140ab6a8894717264da7581";
 let ACT = [], actAll = false, actOK = false;
+let ACTBASE = [], INT = [];
+// Seal 2 sent from a MetaMask smart account (EIP-7702) goes to MetaMask's DelegationManager, not to the contract,
+// so it is missing from the contract's own list. The payment itself is an internal call from the contract:
+// match it to the paid request by recipient and amount and show it as that request's approve.
+function viaRows() {
+  if (!S || !INT.length) return [];
+  const used = new Set(ACTBASE.filter((x) => x.method === "approve").map((x) => low(x.hash))), out = [];
+  const ints = INT.slice().sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+  S.rqs.forEach((r, i) => {
+    if (!r.paid) return;
+    if (ACTBASE.some((x) => x.method === "approve" && okTx(x) && String(x.decoded_input?.parameters?.[0]?.value) === String(i))) return;
+    const it = ints.find((t) => !used.has(low(t.transaction_hash)) && t.success !== false && low(t.from?.hash) === low(CONTRACT) && low(t.to?.hash) === low(r.to) && String(t.value) === String(r.amount));
+    if (!it) return; used.add(low(it.transaction_hash));
+    out.push({ hash: it.transaction_hash, timestamp: it.timestamp, from: { hash: String(r.approver) }, to: { hash: CONTRACT }, method: "approve", decoded_input: { parameters: [{ value: String(i) }] }, result: "success", via: true });
+  });
+  return out;
+}
+function mergeVia(more) { if (!actOK) return; ACT = ACTBASE.concat(viaRows()).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); renderAct(more); fillDlg(); }
 let dlgFor = null;
 const okTx = (t) => t.status ? t.status === "ok" : t.result === "success";
 function votersOf(a) { return ACT.filter((t) => t.method === "vote" && okTx(t) && low(t.decoded_input?.parameters?.[0]?.value) === low(a)).reverse(); }
@@ -822,10 +841,11 @@ $("people").addEventListener("keydown", (e) => { const el = e.target.closest(".p
 const getJ = (u) => fetch(u, { headers: { accept: "application/json" } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 async function activity() {
   try {
-    const [list, dep] = await Promise.all([getJ(`${BS}/addresses/${CONTRACT}/transactions`), getJ(`${BS}/transactions/${DEPLOY_TX}`).catch(() => null)]);
+    const [list, dep, ints] = await Promise.all([getJ(`${BS}/addresses/${CONTRACT}/transactions`), getJ(`${BS}/transactions/${DEPLOY_TX}`).catch(() => null), getJ(`${BS}/addresses/${CONTRACT}/internal-transactions`).catch(() => null)]);
+    if (ints) INT = ints.items || [];
     const rows = (list.items || []).filter((t) => low(t.to?.hash) === low(CONTRACT));
     if (dep && !rows.some((t) => low(t.hash) === low(DEPLOY_TX))) rows.push({ ...dep, method: "__deploy" });
-    ACT = rows.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)); actOK = true; renderAct(list.next_page_params); fillDlg();
+    ACTBASE = rows; actOK = true; mergeVia(list.next_page_params);
   } catch {
     if (!ACT.length) $("acts").innerHTML = `<div class="empty" style="min-height:0"><h3>${tr("History could not be loaded here")}</h3><p>${tr("The full list of transactions is always on Etherscan.")}</p><a class="btn tl" style="padding:0 20px" href="${SCAN}/address/${CONTRACT}" target="_blank" rel="noopener">${tr("Open on Etherscan ↗")}</a></div>`;
   }
